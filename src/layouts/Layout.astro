@@ -23,31 +23,35 @@ const alternateUrls = {
     default: new URL(spanishPath, siteUrl),
 };
 const defaultDescription = lang === 'en'
-    ? 'An app for organizing the daily work of small and medium-sized businesses.'
-    : 'Una aplicación para ordenar el trabajo diario de pequeñas y medianas empresas.';
+    ? 'Organize customers, sales, inventory, cash, employees, and tasks by branch. Clinics can also keep patient records and medical histories.'
+    : 'Organiza clientes, ventas, inventario, caja, empleados y tareas por sucursal. Las clínicas también pueden llevar pacientes e historias médicas.';
 const imageAlt = lang === 'en'
-    ? 'EntityX, an app for organizing businesses and companies'
-    : 'EntityX, una aplicación para organizar negocios y empresas';
+    ? 'EntityX business management for customers, sales, inventory, staff, and branches'
+    : 'EntityX para organizar clientes, ventas, inventario, personal y sucursales';
 const featureList = lang === 'en'
     ? [
         'Customer management',
+        'Patient medical histories and examinations',
         'Sales and payments',
-        'Products available by branch',
+        'Stock and selling prices by branch',
         'Purchases and suppliers',
-        'Tasks organized by stage',
-        'Cash income and expenses',
+        'Orders and tasks organized by stages',
+        'Cash sessions and movement history',
         'Employee information, schedules, and payments',
         'Memberships when needed',
+        'Parcel receiving and public tracking',
       ]
     : [
         'Información de clientes',
+        'Historias médicas y exámenes de pacientes',
         'Ventas y cobros',
-        'Productos disponibles por sucursal',
+        'Existencias y precios de venta por sucursal',
         'Compras y proveedores',
-        'Tareas organizadas por etapas',
-        'Dinero que entra y sale de caja',
+        'Pedidos y tareas organizados por etapas',
+        'Sesiones e historial de movimientos de caja',
         'Empleados, horarios y pagos al personal',
         'Membresías cuando hacen falta',
+        'Recepción de paquetes y consulta de seguimiento',
       ];
 const structuredData = [
     {
