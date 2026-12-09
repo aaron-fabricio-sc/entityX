@@ -17,20 +17,20 @@ export const ui = {
     "nav.terms_conditions": "Términos y Condiciones",
     "nav.logo_alt": "Logo de EntityX, aplicación para organizar negocios y empresas",
     "nav.toggle": "Abrir menú de navegación",
-    "hero.title": "Con EntityX, organiza clientes, equipo y operaciones en un solo lugar.",
+    "hero.title": "ERP para empresas: administra tu negocio desde una sola plataforma.",
     "hero.subtitle":
-      "Reúne clientes, ventas, productos, equipo, tareas y caja, y organiza el trabajo de cada sucursal según las necesidades de tu negocio.",
+      "EntityX centraliza ventas, compras, inventarios, clientes, proveedores y operaciones para ayudarte a gestionar tu empresa de forma organizada y eficiente.",
     "hero.cta": "Solicitar una demostración",
     "hero.whatsapp_message":
-      "Hola Aaron, vengo de la web de EntityX. Me interesa probar el sistema para mi negocio. Mi nombre es...",
-    "hero.cta_pricing": "Conocer los planes",
+      "Hola, vengo de la web de EntityX y quiero solicitar una demostración para mi empresa. Mi nombre es...",
+    "hero.cta_pricing": "Conocer funcionalidades",
 
     // SEO
-    "seo.home.title": "EntityX | Administra clientes, ventas y sucursales",
+    "seo.home.title": "EntityX | ERP y Software de Gestión Empresarial en Bolivia",
     "seo.home.desc":
-      "Organiza clientes, ventas, productos, caja, empleados y tareas por sucursal. EntityX también permite registrar pacientes, historias médicas y exámenes clínicos.",
+      "EntityX es un ERP para empresas que centraliza ventas, compras, inventarios, clientes, proveedores y operaciones en una sola plataforma. Conoce nuestro software de gestión empresarial.",
     "seo.home.keywords":
-      "programa para administrar negocios, organizar una empresa, control de ventas e inventario, caja por sucursal, proveedores, gestión de empleados, asistencia y pagos al personal, pacientes e historias médicas, consultas clínicas, farmacias, gimnasios, tiendas, talleres, serigrafía, paquetería",
+      "ERP Bolivia, ERP para empresas, software de gestión empresarial, sistema ERP, software administrativo, gestión de inventarios, gestión comercial, gestión de sucursales, compras, proveedores, ventas, control operativo",
 
     "seo.pricing.title": "Precios para organizar tu negocio | EntityX",
     "seo.pricing.desc":
@@ -44,13 +44,13 @@ export const ui = {
     "seo.partners.keywords":
       "programa aliados software, revendedor software, comisiones ventas software, aliados entityx",
 
-    "feat.whatis.title": "Una forma más clara de llevar tu negocio",
+    "feat.whatis.title": "La gestión de tu empresa, conectada en un solo lugar",
     "feat.whatis.desc":
-      "Reúne ventas, productos, proveedores, caja, equipo y tareas para organizar el trabajo de tu negocio en una o varias sucursales.",
+      "EntityX es un ERP y software de gestión empresarial que reúne ventas, compras, inventario, clientes, proveedores, caja, personal y operaciones para ayudar a reducir el trabajo disperso y dar una visión más clara del negocio.",
     "feat.whatis.p1":
       "Cada negocio puede usar las funciones que necesita y dar a su equipo acceso según el trabajo que realiza.",
     "footer.description":
-      "EntityX ayuda a organizar clientes, ventas, inventario, caja, empleados y tareas en una o varias sucursales. Para clínicas, también permite llevar pacientes, historias médicas y exámenes.",
+      "EntityX es un software de gestión empresarial para organizar ventas, compras, inventario, clientes, proveedores, equipo y operaciones en una o varias sucursales.",
     
     // Problemas (Tarjeta Izquierda)
     "feat.prob.1.title": "Clientes vencidos que siguen ingresando",
@@ -118,9 +118,9 @@ export const ui = {
 
     // Section 2
     "feat.membership.title": "BENEFICIOS CLAVE PARA TU NEGOCIO",
-    "feat.membership.subtitle": "Tu negocio, todo en orden",
+    "feat.membership.subtitle": "Gestión empresarial",
     "feat.membership.desc":
-      "Las ventas, los productos, las tareas y el dinero quedan organizados en el mismo lugar.",
+      "Centraliza la información y conecta las operaciones diarias para tener más control y reducir procesos manuales.",
     "feat.membership.list1.title": "Cobros y membresías ordenadas",
     "feat.membership.list1.desc":
       "Crea planes, paquetes y promociones con condiciones claras para cobrar de acuerdo al modelo de tu negocio.",
@@ -151,7 +151,7 @@ export const ui = {
 
     "erp.clients.title": "Clientes",
     "erp.clients.desc": "Guarda su información y consulta en un solo lugar el historial relacionado con tu negocio.",
-    "erp.clinical.title": "Pacientes e historia médica",
+    "erp.clinical.title": "Atención de pacientes",
     "erp.clinical.desc": "Registra pacientes, completa su historia médica y guarda consultas y exámenes físicos para dar seguimiento a cada atención.",
     "erp.sales.title": "Ventas y cobros",
     "erp.sales.desc": "Registra productos, servicios y actividades, con el medio de pago y el importe de cada venta.",
@@ -159,16 +159,16 @@ export const ui = {
     "erp.inventory.desc": "Consulta existencias por sucursal, registra compras y define precios de venta para cada local.",
     "erp.suppliers.title": "Compras y proveedores",
     "erp.suppliers.desc": "Relaciona proveedores con sus productos y deja registro de la mercadería recibida y pagada.",
-    "erp.tasks.title": "Tareas y producción",
+    "erp.tasks.title": "Procesos y operaciones",
     "erp.tasks.desc": "Organiza pedidos en etapas, asigna responsables y registra avances, documentos y materiales usados.",
-    "erp.cash.title": "Dinero de caja",
+    "erp.cash.title": "Caja y movimientos",
     "erp.cash.desc": "El personal autorizado abre y cierra su caja. Consulta ingresos y gastos en efectivo o por QR.",
     "erp.branches.title": "Tu negocio en cada sucursal",
     "erp.branches.desc": "Organiza existencias, precios, ventas, personal y movimientos de dinero por local.",
     "erp.team.title": "Tu equipo de trabajo",
     "erp.team.desc": "Guarda datos y documentos del personal, organiza horarios y registra asistencia y pagos.",
-    "erp.memberships.title": "Planes y membresías",
-    "erp.memberships.desc": "Administra planes y entradas cuando tu negocio trabaja con membresías.",
+    "erp.memberships.title": "Funciones especializadas",
+    "erp.memberships.desc": "Activa planes, membresías, credenciales QR y control de acceso si este modelo corresponde a tu negocio.",
     "erp.reports.title": "Información para decidir",
     "erp.reports.desc": "Revisa cómo marcha tu negocio y toma decisiones con información clara.",
     "erp.parcels.title": "Paquetería y entregas",
@@ -224,25 +224,29 @@ export const ui = {
     "flow.step4.desc": "Revisa los ingresos y gastos registrados por cada persona, en efectivo o por QR.",
 
     "faq.title": "Preguntas frecuentes",
-    "faq.desc": "Respuestas claras para saber cómo EntityX puede ayudarte en el día a día.",
-    "faq.1.question": "¿Para qué tipos de empresa sirve EntityX?",
-    "faq.1.answer": "EntityX organiza clientes, ventas, productos, equipo y tareas por sucursal. También puede ayudar a clínicas con pacientes e historias médicas, y a negocios de paquetería con el registro y seguimiento de entregas.",
+    "faq.desc": "Conoce qué puede hacer EntityX y cómo se adapta al trabajo de cada empresa.",
+    "faq.1.question": "¿Qué es EntityX?",
+    "faq.1.answer": "EntityX es un ERP y software de gestión empresarial que centraliza ventas, compras, inventarios, clientes, proveedores, personal y operaciones en una sola plataforma.",
     "faq.2.question": "¿Puedo controlar el inventario en varias sucursales?",
     "faq.2.answer": "Sí. Cada local puede tener sus propias existencias y precios. También puedes registrar lotes y fechas de vencimiento cuando el producto lo necesita.",
-    "faq.3.question": "¿Puedo usar EntityX desde distintos dispositivos?",
-    "faq.3.answer": "Sí. Tú y tu equipo pueden usar EntityX desde una computadora, tableta o teléfono con conexión a internet.",
-    "faq.4.question": "¿Qué información puede ver cada trabajador?",
-    "faq.4.answer": "Cada integrante usa su propia cuenta. La empresa define qué puede consultar o cambiar según sus responsabilidades.",
-    "faq.5.question": "¿Y si mi empresa no trabaja con membresías?",
-    "faq.5.answer": "No es obligatorio. Puedes usar clientes, ventas, productos, caja, proveedores y tareas sin crear membresías.",
-    "faq.6.question": "¿Puedo vender productos, servicios y actividades en una misma venta?",
-    "faq.6.answer": "Sí. Puedes registrar varios productos, servicios y actividades en una sola venta. El inventario y los movimientos de caja se actualizan según la operación.",
+    "faq.3.question": "¿Qué módulos incluye?",
+    "faq.3.answer": "Incluye herramientas para clientes, ventas, productos, inventario por sucursal, compras y proveedores, caja, personal, procesos, reportes y otros módulos que se habilitan según las necesidades de cada empresa.",
+    "faq.4.question": "¿Se pueden organizar varias sucursales?",
+    "faq.4.answer": "Sí. Puedes registrar sucursales y organizar por ubicación las existencias, precios y operaciones disponibles en EntityX.",
+    "faq.5.question": "¿Qué tipos de empresas pueden utilizar EntityX?",
+    "faq.5.answer": "Puede adaptarse a comercios y distribución, empresas de servicios, producción y talleres, consultorios, academias, gimnasios y clubes, usando las funciones que correspondan a cada operación.",
+    "faq.6.question": "¿EntityX está disponible para empresas en Bolivia?",
+    "faq.6.answer": "Sí. EntityX ofrece planes y atención comercial para empresas en Bolivia. Para conocer detalles sobre el equipo y el origen del proyecto, puedes consultarnos directamente.",
+    "faq.7.question": "¿Cómo puedo conocer EntityX?",
+    "faq.7.answer": "Solicita una demostración y el equipo comercial te mostrará las funciones que pueden ajustarse a la operación de tu empresa.",
+    "faq.8.question": "¿Mi empresa necesita trabajar con membresías?",
+    "faq.8.answer": "No. Las membresías y el control de acceso son funciones especializadas. Puedes utilizar los módulos de clientes, ventas, productos, caja, proveedores y operaciones sin activar ese modelo.",
 
     "cta.final.title": "Organiza el trabajo de tu empresa con EntityX",
-    "cta.final.desc": "Conoce cómo EntityX puede ayudarte a ordenar clientes, ventas, productos, equipo y dinero de caja.",
+    "cta.final.desc": "Centraliza ventas, compras, inventario, clientes, personal y trabajo diario con una plataforma que se adapta a las necesidades de tu empresa.",
     "cta.final.button": "Solicitar una demostración",
 
-    "credential.badge": "Acceso ágil y seguro",
+    "credential.badge": "Para gimnasios y negocios con membresías",
     "credential.title": "CREDENCIAL DIGITAL CON QR",
     "credential.desc": "Tus clientes muestran su credencial digital y recepción verifica el acceso al instante.",
     "credential.benefit1.title": "Ingreso más rápido",
@@ -272,15 +276,15 @@ export const ui = {
     "credential.verification.document.desc": "Recepción busca al cliente por su documento para consultar su membresía.",
 
     // Section 3
-    "feat.agnostic.title": "Una herramienta para distintos tipos de negocio",
+    "feat.agnostic.title": "Una plataforma para distintos sectores",
     "feat.agnostic.desc":
-      "Desde un comercio o una clínica hasta un taller de producción: organiza clientes, personal, productos y trabajo diario con las funciones que necesita cada negocio.",
+      "EntityX reúne herramientas de gestión que pueden configurarse según la actividad de cada empresa. Estas son algunas operaciones compatibles con los módulos disponibles.",
     "feat.agnostic.list1":
-      "Centros deportivos: gimnasios, CrossFit, yoga, Pilates y escuelas deportivas.",
+      "Comercio y distribución: productos, ventas, inventario, proveedores y sucursales.",
     "feat.agnostic.list2":
-      "Centros formativos: academias, institutos, escuelas de danza, música e idiomas.",
+      "Servicios y producción: clientes, equipo, tareas y procesos de trabajo.",
     "feat.agnostic.list3":
-      "Servicios y espacios: coworkings, clubes, talleres, comercios y empresas con varios locales.",
+      "Salud, educación y deporte: pacientes, clientes, actividades, membresías e historias médicas según el sector.",
 
     // Section 4
     "feat.access.title": "Un espacio personal para tus clientes",
@@ -352,38 +356,19 @@ export const ui = {
     "niche.coworking.alt": "Aplicación de gestión para espacios compartidos y clubes",
 
     // Business Types
-    "biz.gym": "Gimnasios y Crossfit",
-    "biz.gym.flow": "Administra planes y fechas de pago; recepción revisa las entradas y registra las ventas del día.",
-    "biz.yoga": "Yoga y Pilates",
-    "biz.yoga.flow": "Configura paquetes o mensualidades, publica horarios de actividades y mantiene cobros y asistencia ordenados por estudio.",
-    "biz.deportes": "Escuelas Deportivas",
-    "biz.deportes.flow": "Centraliza inscripciones, cuotas y actividades deportivas, dando al equipo una vista clara de la asistencia y los pagos.",
-    "biz.martial": "Artes Marciales",
-    "biz.martial.flow": "Controla pagos mensuales, revisa las entradas y conserva un historial claro de cada cliente.",
-    "biz.danza": "Danza y Música",
-    "biz.danza.flow": "Reúne inscripciones, planes de pago, horarios y actividades para que la coordinación no dependa de mensajes o planillas separadas.",
-    "biz.education": "Institutos Educativos",
-    "biz.education.flow": "Ordena alumnos, cuotas, actividades formativas y asistencia, facilitando el seguimiento administrativo de cada periodo.",
-    "biz.spa": "Spas y Estética",
-    "biz.spa.flow": "Organiza clientes, paquetes de servicios y pagos recurrentes, con un registro claro de ventas y atención del equipo.",
-    "biz.coworking": "Coworking y Clubes",
-    "biz.coworking.flow": "Organiza clientes, planes, pagos y accesos para espacios de trabajo compartido y clubes.",
-    "biz.health": "Consultorios y clínicas",
-    "biz.health.flow": "Registra pacientes, conserva su historia médica y organiza consultas y exámenes físicos.",
-    "biz.pharmacy": "Farmacias y tiendas de salud",
-    "biz.pharmacy.flow": "Revisa productos disponibles en cada sucursal, sus lotes y fechas de vencimiento.",
-    "biz.retail": "Comercios y tiendas",
-    "biz.retail.flow": "Registra productos, ventas, proveedores y movimientos de inventario en cada ubicación.",
-    "biz.printing": "Serigrafía e impresión",
-    "biz.printing.flow": "Organiza pedidos por etapas, asigna quién se encarga y anota los materiales usados.",
-    "biz.workshops": "Talleres y servicios técnicos",
-    "biz.workshops.flow": "Organiza los trabajos, los clientes, quién se encarga y los productos utilizados.",
-    "biz.distribution": "Distribución y venta mayorista",
-    "biz.distribution.flow": "Organiza productos, proveedores, unidades disponibles y ventas en cada sucursal.",
-    "biz.parcels": "Paquetería y recepción de encomiendas",
-    "biz.parcels.flow": "Registra quién dejó cada paquete, dónde está y cuándo se entrega; permite consultar el estado con su código.",
+    "biz.commerce": "Comercio y distribución",
+    "biz.commerce.flow": "Registra productos, ventas, compras y proveedores, y consulta existencias y precios por sucursal.",
     "biz.services": "Empresas de servicios",
-    "biz.services.flow": "Reúne clientes, equipo, tareas, cobros y trabajo diario en una o varias sucursales.",
+    "biz.services.flow": "Organiza clientes, personal, cobros, tareas y procesos del trabajo diario en una o varias sucursales.",
+    "biz.production": "Producción y talleres",
+    "biz.production.flow": "Ordena los trabajos por etapas, asigna responsables y registra avances, archivos y materiales utilizados.",
+    "biz.health": "Salud y bienestar",
+    "biz.health.flow": "Para consultorios, permite registrar pacientes, historias médicas, exámenes físicos y reconsultas.",
+    "biz.education": "Educación y academias",
+    "biz.education.flow": "Organiza clientes, planes, actividades y cobros para academias y centros que trabajan con clases o servicios programados.",
+    "biz.sports": "Gimnasios y clubes",
+    "biz.sports.flow": "Administra membresías, pagos, actividades y credenciales QR para verificar accesos cuando este modelo aplica.",
+    "biz.learn_more": "Conoce esta solución",
 
     // Pricing Page
     "pricing.trial.eyebrow": "Empieza hoy con EntityX",
@@ -453,20 +438,20 @@ export const ui = {
     "nav.terms_conditions": "Terms and Conditions",
     "nav.logo_alt": "EntityX logo, an app for organizing businesses and companies",
     "nav.toggle": "Open navigation menu",
-    "hero.title": "Organize customers, your team, and daily work with EntityX.",
+    "hero.title": "Business ERP: manage your company from one platform.",
     "hero.subtitle":
-      "Bring customers, sales, products, staff, tasks, and cash together, and organize each branch's work around your business needs.",
+      "EntityX brings sales, purchasing, inventory, customers, suppliers, and operations together to help you manage your company in an organized and efficient way.",
     "hero.cta": "Request a demo",
     "hero.whatsapp_message":
-      "Hello Aaron, I'm coming from the EntityX website. I'm interested in trying the system for my business. My name is...",
-    "hero.cta_pricing": "Explore plans",
+      "Hello, I found EntityX online and would like to request a demo for my company. My name is...",
+    "hero.cta_pricing": "Explore features",
 
     // SEO
-    "seo.home.title": "EntityX | Manage customers, sales, and branches",
+    "seo.home.title": "EntityX | Business ERP and Management Software in Bolivia",
     "seo.home.desc":
-      "Organize customers, sales, products, cash, employees, and tasks by branch. EntityX also helps clinics record patients, medical histories, and examinations.",
+      "EntityX is a business ERP that brings sales, purchasing, inventory, customers, suppliers, and operations together on one platform. Explore our business management software.",
     "seo.home.keywords":
-      "business management software, organize a company, sales and inventory control, cash by branch, suppliers, employee management, staff attendance and payroll, patient records and medical histories, clinic visits, pharmacies, gyms, shops, workshops, screen printing, parcel tracking",
+      "ERP Bolivia, ERP for companies, business management software, ERP system, administrative software, inventory management, commercial management, branch management, purchasing, suppliers, sales, operational control",
 
     "seo.pricing.title": "Plans to organize your business | EntityX",
     "seo.pricing.desc":
@@ -480,13 +465,13 @@ export const ui = {
     "seo.partners.keywords":
       "software partner program, software reseller, software sales commissions, EntityX partners",
 
-    "feat.whatis.title": "A clearer way to run your business",
+    "feat.whatis.title": "Your company operations, connected in one place",
     "feat.whatis.desc":
-      "Bring sales, products, suppliers, cash, staff, and tasks together to organize your business across one or more branches.",
+      "EntityX is a business ERP and management software that brings sales, purchases, inventory, customers, suppliers, cash, staff, and operations together to reduce scattered work and give you a clearer view of your business.",
     "feat.whatis.p1":
       "Each business can use the features it needs and give team members access based on their responsibilities.",
     "footer.description":
-      "EntityX helps organize customers, sales, inventory, cash, employees, and tasks across one or more branches. Clinics can also keep patient records, medical histories, and examinations.",
+      "EntityX is business management software for organizing sales, purchasing, inventory, customers, suppliers, teams, and operations across one or more branches.",
     // Problemas (Tarjeta Izquierda)
     "feat.prob.1.title": "Expired clients keep entering",
     "feat.prob.1.desc": "Clients with expired memberships who keep entering due to lack of control.",
@@ -552,9 +537,9 @@ export const ui = {
     "feat.sol.15.desc": "Use EntityX from any device to keep your business information close at hand.",
 
     "feat.membership.title": "KEY BENEFITS FOR YOUR BUSINESS",
-    "feat.membership.subtitle": "Your business, all in order",
+    "feat.membership.subtitle": "Business management",
     "feat.membership.desc":
-      "Sales, products, tasks, and money stay organized in one place.",
+      "Centralize information and connect daily operations to gain control and reduce manual work.",
     "feat.membership.list1.title": "Organized payments and memberships",
     "feat.membership.list1.desc":
       "Create plans, packages, and promotions with clear conditions to charge according to your business model.",
@@ -585,7 +570,7 @@ export const ui = {
 
     "erp.clients.title": "Customers",
     "erp.clients.desc": "Keep customer information and its history with your business together in one place.",
-    "erp.clinical.title": "Patients and medical histories",
+    "erp.clinical.title": "Patient care",
     "erp.clinical.desc": "Register patients, complete their medical history, and save consultations and physical examinations to follow each visit.",
     "erp.sales.title": "Sales and payments",
     "erp.sales.desc": "Record products, services, and activities along with each sale's amount and payment method.",
@@ -593,16 +578,16 @@ export const ui = {
     "erp.inventory.desc": "Check stock by branch, record purchases, and set selling prices for each location.",
     "erp.suppliers.title": "Purchasing and suppliers",
     "erp.suppliers.desc": "Link suppliers to their products and record the goods received and paid for.",
-    "erp.tasks.title": "Tasks and production",
+    "erp.tasks.title": "Processes and operations",
     "erp.tasks.desc": "Move orders through stages, assign people, and record progress, files, and materials used.",
-    "erp.cash.title": "Cash on hand",
+    "erp.cash.title": "Cash and movements",
     "erp.cash.desc": "Authorized staff can open and close a cash session. Review income and expenses paid in cash or by QR.",
     "erp.branches.title": "Your business at every branch",
     "erp.branches.desc": "Organize stock, prices, sales, staff, and money movements by location.",
     "erp.team.title": "Your team",
     "erp.team.desc": "Keep staff details and documents, track schedules and attendance, and record payments.",
-    "erp.memberships.title": "Plans and memberships",
-    "erp.memberships.desc": "Manage plans and entry when your business uses memberships.",
+    "erp.memberships.title": "Specialized features",
+    "erp.memberships.desc": "Use plans, memberships, QR credentials, and access control when this model fits your business.",
     "erp.reports.title": "Information for decisions",
     "erp.reports.desc": "See how your business is doing and make decisions with clear information.",
     "erp.parcels.title": "Parcel receiving and delivery",
@@ -658,25 +643,29 @@ export const ui = {
     "flow.step4.desc": "Review income and expenses recorded by each team member, paid in cash or by QR.",
 
     "faq.title": "Frequently asked questions",
-    "faq.desc": "Clear answers to see how EntityX can help with your day-to-day work.",
-    "faq.1.question": "What types of companies can use EntityX?",
-    "faq.1.answer": "EntityX organizes customers, sales, products, teams, and tasks by branch. Clinics can also keep patient records and medical histories, while parcel businesses can record and track deliveries.",
+    "faq.desc": "Learn what EntityX can do and how it can fit the way your company works.",
+    "faq.1.question": "What is EntityX?",
+    "faq.1.answer": "EntityX is a business ERP and management software that brings sales, purchasing, inventory, customers, suppliers, staff, and operations together on one platform.",
     "faq.2.question": "Can I manage inventory across multiple branches?",
     "faq.2.answer": "Yes. Each location can have its own stock and prices. You can also record lot numbers and expiration dates when needed.",
-    "faq.3.question": "Can I use EntityX from different devices?",
-    "faq.3.answer": "Yes. You and your team can use EntityX from a computer, tablet, or phone with an internet connection.",
-    "faq.4.question": "What information can each worker see?",
-    "faq.4.answer": "Each team member has their own account. The business decides what they can see or change based on their responsibilities.",
-    "faq.5.question": "What if my company does not use memberships?",
-    "faq.5.answer": "No. You can use customers, sales, products, cash, suppliers, and tasks without setting up memberships.",
-    "faq.6.question": "Can I sell products, services, and activities in one sale?",
-    "faq.6.answer": "Yes. You can record several products, services, and activities in one sale. Inventory and cash movements are updated for the operation.",
+    "faq.3.question": "Which modules does it include?",
+    "faq.3.answer": "It includes tools for customers, sales, products, branch inventory, purchasing and suppliers, cash, staff, processes, reports, and other modules enabled according to each company's needs.",
+    "faq.4.question": "Can I organize multiple branches?",
+    "faq.4.answer": "Yes. You can register branches and organize available stock, prices, and operations by location.",
+    "faq.5.question": "What types of companies can use EntityX?",
+    "faq.5.answer": "It can support retail and distribution, service companies, production and workshops, medical practices, academies, gyms, and clubs, using features that fit each operation.",
+    "faq.6.question": "Is EntityX available to companies in Bolivia?",
+    "faq.6.answer": "Yes. EntityX offers plans and commercial support for companies in Bolivia. Contact us directly for details about the team and the project's origins.",
+    "faq.7.question": "How can I learn more about EntityX?",
+    "faq.7.answer": "Request a demo and our commercial team will show you the features that may fit your company's operations.",
+    "faq.8.question": "Does my company need to use memberships?",
+    "faq.8.answer": "No. Memberships and access control are specialized features. You can use customers, sales, products, cash, suppliers, and operations without setting up that model.",
 
     "cta.final.title": "Organize your company's work with EntityX",
-    "cta.final.desc": "See how EntityX can help you organize customers, sales, products, your team, and cash.",
+    "cta.final.desc": "Bring sales, purchasing, inventory, customers, staff, and daily work together with a platform that adapts to your company's needs.",
     "cta.final.button": "Request a demo",
 
-    "credential.badge": "Fast and secure access",
+    "credential.badge": "For gyms and businesses with memberships",
     "credential.title": "DIGITAL CREDENTIAL WITH QR",
     "credential.desc": "Clients show their digital credential and reception verifies access instantly.",
     "credential.benefit1.title": "Faster entry",
@@ -705,15 +694,15 @@ export const ui = {
     "credential.verification.document.title": "With a document number",
     "credential.verification.document.desc": "Reception looks up the client by document number to check membership.",
 
-    "feat.agnostic.title": "One tool for different kinds of businesses",
+    "feat.agnostic.title": "One platform for different sectors",
     "feat.agnostic.desc":
-      "From a shop or clinic to a production workshop: organize customers, staff, products, and daily work using the features each business needs.",
+      "EntityX brings together management tools that can be configured around each company's activity. These are some operations supported by the available modules.",
     "feat.agnostic.list1":
-      "Sports centers: gyms, CrossFit, yoga, Pilates, and sports schools.",
+      "Retail and distribution: products, sales, inventory, suppliers, and branches.",
     "feat.agnostic.list2":
-      "Learning centers: academies, institutes, dance, music, and language schools.",
+      "Services and production: customers, teams, tasks, and work processes.",
     "feat.agnostic.list3":
-      "Services and spaces: coworking, clubs, workshops, retail, and multi-branch companies.",
+      "Health, education, and sports: patients, customers, activities, memberships, and medical histories where relevant.",
 
     "feat.access.title": "A personal space for your customers",
     "feat.access.desc":
@@ -782,38 +771,19 @@ export const ui = {
     "niche.coworking.alt": "Management app for shared spaces and clubs",
 
     // Business Types
-    "biz.gym": "Gyms & Crossfit",
-    "biz.gym.flow": "Manage plans and payment dates; reception checks entry and records daily sales.",
-    "biz.yoga": "Yoga & Pilates",
-    "biz.yoga.flow": "Set up packages or monthly plans, publish activity schedules, and keep payments and attendance organized by studio.",
-    "biz.deportes": "Sports Schools",
-    "biz.deportes.flow": "Centralize enrollments, fees, and sports activities, giving staff a clear view of attendance and payments.",
-    "biz.martial": "Martial Arts",
-    "biz.martial.flow": "Keep track of monthly payments, check entry, and maintain a clear history for each customer.",
-    "biz.danza": "Dance & Music",
-    "biz.danza.flow": "Bring together registrations, payment plans, schedules, and activities so coordination does not depend on scattered messages or spreadsheets.",
-    "biz.education": "Educational Institutes",
-    "biz.education.flow": "Organize students, fees, learning activities, and attendance, making administrative follow-up easier each term.",
-    "biz.spa": "Spas & Aesthetics",
-    "biz.spa.flow": "Organize customers, service packages, and recurring payments, with a clear record of sales and staff service.",
-    "biz.coworking": "Coworking & Clubs",
-    "biz.coworking.flow": "Organize customers, plans, payments, and access for shared workspaces and clubs.",
-    "biz.health": "Clinics and health offices",
-    "biz.health.flow": "Register patients, keep their medical histories, and organize consultations and physical examinations.",
-    "biz.pharmacy": "Pharmacies and health stores",
-    "biz.pharmacy.flow": "Check products available at each branch, their lot numbers, and expiration dates.",
-    "biz.retail": "Retail and shops",
-    "biz.retail.flow": "Record products, sales, suppliers, and inventory movements at each location.",
-    "biz.printing": "Screen printing and print shops",
-    "biz.printing.flow": "Organize orders by stage, assign someone to each one, and note the materials used.",
-    "biz.workshops": "Workshops and technical services",
-    "biz.workshops.flow": "Organize jobs, customers, who is handling them, and which products are used.",
-    "biz.distribution": "Distribution and wholesale",
-    "biz.distribution.flow": "Organize products, suppliers, available items, and sales at each branch.",
-    "biz.parcels": "Parcel receiving and delivery",
-    "biz.parcels.flow": "Record who left each parcel, where it is, and when it is delivered; customers can check its status with a code.",
+    "biz.commerce": "Retail and distribution",
+    "biz.commerce.flow": "Record products, sales, purchases, and suppliers, and check stock and prices by branch.",
     "biz.services": "Service companies",
-    "biz.services.flow": "Bring together customers, teams, tasks, payments, and daily work at one or more branches.",
+    "biz.services.flow": "Organize customers, staff, payments, tasks, and daily work processes across one or more branches.",
+    "biz.production": "Production and workshops",
+    "biz.production.flow": "Move jobs through stages, assign people, and record progress, files, and materials used.",
+    "biz.health": "Health and wellness",
+    "biz.health.flow": "For medical practices, register patients, medical histories, physical examinations, and follow-up consultations.",
+    "biz.education": "Education and academies",
+    "biz.education.flow": "Organize customers, plans, activities, and payments for academies and centers offering classes or scheduled services.",
+    "biz.sports": "Gyms and clubs",
+    "biz.sports.flow": "Manage memberships, payments, activities, and QR credentials to check access when this model applies.",
+    "biz.learn_more": "Explore this solution",
 
     // Pricing Page
     "pricing.trial.eyebrow": "Start today with EntityX",

@@ -1,0 +1,12 @@
+---
+import SectorLandingPage from "../../components/SectorLandingPage.astro";
+import { sectors } from "../../data/sectors";
+
+export function getStaticPaths() {
+  return sectors.map((sector) => ({ params: { sector: sector.slug }, props: { sector } }));
+}
+
+const { sector } = Astro.props;
+---
+
+<SectorLandingPage sector={sector} lang="es" />

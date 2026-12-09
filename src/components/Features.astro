@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, getPathForLang, useTranslations } from '../i18n/utils';
 import DigitalCredential from './DigitalCredential.astro';
 
 const lang = getLangFromUrl(Astro.url);
@@ -14,27 +14,16 @@ const moduleCards = [
     { icon: 'bi-cash-stack', title: 'erp.cash.title', desc: 'erp.cash.desc' },
     { icon: 'bi-buildings', title: 'erp.branches.title', desc: 'erp.branches.desc' },
     { icon: 'bi-person-lock', title: 'erp.team.title', desc: 'erp.team.desc' },
-    { icon: 'bi-calendar2-check', title: 'erp.memberships.title', desc: 'erp.memberships.desc' },
     { icon: 'bi-graph-up-arrow', title: 'erp.reports.title', desc: 'erp.reports.desc' },
     { icon: 'bi-box2-heart', title: 'erp.parcels.title', desc: 'erp.parcels.desc' },
 ];
 const nicheCards = [
-    { icon: 'bi-bicycle', title: 'biz.gym', flow: 'biz.gym.flow' },
-    { icon: 'bi-flower1', title: 'biz.yoga', flow: 'biz.yoga.flow' },
-    { icon: 'bi-trophy', title: 'biz.deportes', flow: 'biz.deportes.flow' },
-    { icon: 'bi-yin-yang', title: 'biz.martial', flow: 'biz.martial.flow' },
-    { icon: 'bi-music-note-beamed', title: 'biz.danza', flow: 'biz.danza.flow' },
-    { icon: 'bi-book', title: 'biz.education', flow: 'biz.education.flow' },
-    { icon: 'bi-heart-pulse', title: 'biz.health', flow: 'biz.health.flow' },
-    { icon: 'bi-capsule', title: 'biz.pharmacy', flow: 'biz.pharmacy.flow' },
-    { icon: 'bi-bag-check', title: 'biz.retail', flow: 'biz.retail.flow' },
-    { icon: 'bi-printer', title: 'biz.printing', flow: 'biz.printing.flow' },
-    { icon: 'bi-tools', title: 'biz.workshops', flow: 'biz.workshops.flow' },
-    { icon: 'bi-truck', title: 'biz.distribution', flow: 'biz.distribution.flow' },
-    { icon: 'bi-box2-heart', title: 'biz.parcels', flow: 'biz.parcels.flow' },
-    { icon: 'bi-stars', title: 'biz.spa', flow: 'biz.spa.flow' },
-    { icon: 'bi-laptop', title: 'biz.coworking', flow: 'biz.coworking.flow' },
-    { icon: 'bi-briefcase', title: 'biz.services', flow: 'biz.services.flow' },
+    { icon: 'bi-shop', title: 'biz.commerce', flow: 'biz.commerce.flow', slug: 'comercio-distribucion' },
+    { icon: 'bi-briefcase', title: 'biz.services', flow: 'biz.services.flow', slug: 'empresas-servicios' },
+    { icon: 'bi-tools', title: 'biz.production', flow: 'biz.production.flow', slug: 'produccion-talleres' },
+    { icon: 'bi-heart-pulse', title: 'biz.health', flow: 'biz.health.flow', slug: 'salud-consultorios' },
+    { icon: 'bi-book', title: 'biz.education', flow: 'biz.education.flow', slug: 'educacion-academias' },
+    { icon: 'bi-trophy', title: 'biz.sports', flow: 'biz.sports.flow', slug: 'gimnasios-clubes' },
 ];
 const workflowSteps = [
     { icon: 'bi-sliders', number: '01', title: 'workflow.step1.title', desc: 'workflow.step1.desc' },
@@ -60,7 +49,7 @@ const connectedFlow = [
     { icon: 'bi-box-seam', number: '03', title: 'flow.step3.title', desc: 'flow.step3.desc' },
     { icon: 'bi-cash-stack', number: '04', title: 'flow.step4.title', desc: 'flow.step4.desc' },
 ];
-const faqItems = Array.from({ length: 6 }, (_, index) => index + 1);
+const faqItems = Array.from({ length: 8 }, (_, index) => index + 1);
 ---
 
 <!-- Core solutions -->
@@ -108,8 +97,6 @@ const faqItems = Array.from({ length: 6 }, (_, index) => index + 1);
         </div>
     </div>
 </section>
-
-<DigitalCredential />
 
 <!-- Sales with product control -->
 <section class="inventory-section py-5 bg-sidebar">
@@ -202,6 +189,9 @@ const faqItems = Array.from({ length: 6 }, (_, index) => index + 1);
                         <div class="niche-card__body">
                             <h3 class="text-white h5 fw-bold mb-2">{t(card.title)}</h3>
                             <p class="text-light mb-0">{t(card.flow)}</p>
+                            <a class="niche-card__link" href={`${getPathForLang(lang)}/sectors/${card.slug}/`}>
+                                {t('biz.learn_more')} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </article>
                 </div>
@@ -209,6 +199,9 @@ const faqItems = Array.from({ length: 6 }, (_, index) => index + 1);
         </div>
     </div>
 </section>
+
+<!-- Specialized membership and access features for gyms and similar sectors -->
+<DigitalCredential />
 
 <!-- Frequently asked questions -->
 <section class="faq-section py-5 bg-sidebar">
@@ -318,6 +311,16 @@ const faqItems = Array.from({ length: 6 }, (_, index) => index + 1);
         font-size: 0.94rem;
         line-height: 1.5;
     }
+    .niche-card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        margin-top: .85rem;
+        color: var(--active-color);
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .niche-card__link:hover { color: var(--neon-cyan); text-decoration: underline; }
     .niche-card:hover {
         transform: translateY(-5px);
         border-color: rgba(0, 255, 200, 0.6) !important;

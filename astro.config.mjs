@@ -21,5 +21,12 @@ export default defineConfig({
     port: 4321,
   },
 
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/^\/en(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+        return !["/proyecto", "/track-package"].includes(pathname);
+      },
+    }),
+  ],
 });

@@ -1,0 +1,112 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "./Navbar.astro";
+import Footer from "./Footer.astro";
+import { getPathForLang } from "../i18n/utils";
+import type { sectors } from "../data/sectors";
+
+type Sector = (typeof sectors)[number];
+const { sector, lang } = Astro.props as { sector: Sector; lang: "es" | "en" };
+const copy = sector[lang];
+const homePath = getPathForLang(lang);
+const routePrefix = lang === "en" ? "/en" : "";
+const siteOrigin = Astro.site ?? Astro.url;
+const homeUrl = new URL(`${routePrefix}/`, siteOrigin).toString();
+const currentUrl = new URL(`${routePrefix}/sectors/${sector.slug}/`, siteOrigin).toString();
+const breadcrumbs = [
+  { name: lang === "es" ? "Inicio" : "Home", url: homeUrl },
+  { name: copy.heading, url: currentUrl },
+];
+const demoMessage = lang === "es"
+  ? "Hola, quiero conocer EntityX y solicitar una demostración para mi empresa."
+  : "Hello, I would like to learn about EntityX and request a demo for my company.";
+---
+
+<Layout title={copy.seoTitle} description={copy.seoDescription} keywords={copy.keywords} breadcrumbs={breadcrumbs}>
+  <Navbar />
+  <main>
+    <section class="sector-hero text-center text-white">
+      <div class="container">
+        <span class="sector-hero__icon" aria-hidden="true"><i class={`bi ${sector.icon}`}></i></span>
+        <p class="sector-hero__eyebrow">EntityX · {lang === "es" ? "Gestión empresarial" : "Business management"}</p>
+        <h1 class="text-gradient fw-bold">{copy.heading}</h1>
+        <p class="sector-hero__intro mx-auto">{copy.intro}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+          <a class="btn btn-primary btn-lg px-4 py-3 rounded-pill" href={`https://wa.me/59170668135?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener noreferrer">
+            {lang === "es" ? "Solicitar una demostración" : "Request a demo"}
+          </a>
+          <a class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill" href={`${homePath}/#features`}>
+            {lang === "es" ? "Ver módulos de EntityX" : "Explore EntityX modules"}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sector-content py-5 bg-dark-teal text-light">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <h2 class="display-5 fw-bold text-neon">{copy.modulesTitle}</h2>
+        </div>
+        <div class="row g-4">
+          {copy.modules.map((module) => (
+            <div class="col-md-6 col-lg-4">
+              <article class="sector-module card-neon-animated h-100 rounded-4 p-4">
+                <i class={`bi ${module.icon} fs-2 text-neon mb-3`} aria-hidden="true"></i>
+                <h3 class="h4 fw-bold text-white">{module.title}</h3>
+                <p class="text-light mb-0">{module.description}</p>
+              </article>
+            </div>
+          ))}
+        </div>
+
+        <div class="sector-value mx-auto mt-5 p-4 p-lg-5 rounded-4">
+          <h2 class="h3 fw-bold text-neon mb-4">{copy.valueTitle}</h2>
+          <ul class="sector-value__list mb-0">
+            {copy.values.map((value) => <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>{value}</span></li>)}
+          </ul>
+        </div>
+
+        <div class="text-center mt-5">
+          <a class="btn btn-primary btn-lg px-4 py-3 rounded-pill" href={`https://wa.me/59170668135?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener noreferrer">
+            {lang === "es" ? "Conversemos sobre tu empresa" : "Talk with us about your company"}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .sector-hero {
+    min-height: 64vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 0 4rem;
+    background: radial-gradient(circle at 50% 42%, rgba(0, 243, 255, .13), transparent 42%), var(--nav-color, #021014);
+  }
+  .sector-hero__icon {
+    display: inline-grid;
+    width: 4rem;
+    height: 4rem;
+    place-items: center;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(0, 243, 255, .45);
+    border-radius: 1.2rem;
+    color: var(--neon-cyan, #00f3ff);
+    background: rgba(0, 243, 255, .08);
+    font-size: 1.8rem;
+  }
+  .sector-hero__eyebrow { color: var(--active-color, #00ffc8); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .sector-hero h1 { max-width: 940px; margin: 0 auto 1.25rem; font-size: clamp(2.2rem, 5vw, 4rem); }
+  .sector-hero__intro { max-width: 780px; color: #e2f3f6; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.65; }
+  .sector-module { border: 1px solid rgba(0, 243, 255, .13); background: rgba(5, 25, 33, .86); }
+  .sector-value { max-width: 900px; border: 1px solid rgba(0, 243, 255, .23); background: rgba(5, 25, 33, .8); }
+  .sector-value__list { display: grid; gap: .9rem; padding: 0; list-style: none; }
+  .sector-value__list li { display: flex; align-items: flex-start; gap: .7rem; color: #e2f3f6; }
+  .sector-value__list i { flex: 0 0 auto; color: var(--active-color, #00ffc8); }
+  @media (max-width: 575.98px) {
+    .sector-hero { min-height: 0; padding: 7rem 0 3rem; }
+    .sector-hero .btn { width: 100%; }
+  }
+</style>
