@@ -29,8 +29,8 @@ const alternateUrls = hasEnglishAlternate ? {
     default: new URL(spanishPath, siteUrl),
 } : null;
 const defaultDescription = lang === 'en'
-    ? 'EntityX is a business ERP that brings sales, purchasing, inventory, customers, suppliers, and operations together on one platform. Explore our business management software.'
-    : 'EntityX es un ERP para empresas que centraliza ventas, compras, inventarios, clientes, proveedores y operaciones en una sola plataforma. Conoce nuestro software de gestión empresarial.';
+    ? 'Bring sales, purchasing, inventory, customers, suppliers, and operations together with EntityX, a multi-sector ERP developed in Bolivia for businesses around the world.'
+    : 'Centraliza ventas, compras, inventarios, clientes, proveedores y operaciones con EntityX, un ERP multisectorial desarrollado en Bolivia para empresas de todo el mundo.';
 const pageDescription = description || defaultDescription;
 const imageAlt = lang === 'en'
     ? 'EntityX business management for customers, sales, inventory, staff, and branches'
@@ -67,7 +67,6 @@ const structuredData = [
         name: 'EntityX',
         url: siteUrl.toString(),
         logo: new URL(import.meta.env.BASE_URL + 'imagenes/logo-entityx.png', siteUrl).toString(),
-        areaServed: { '@type': 'Country', name: 'Bolivia' },
     },
     {
         '@context': 'https://schema.org',

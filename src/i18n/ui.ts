@@ -17,20 +17,20 @@ export const ui = {
     "nav.terms_conditions": "Términos y Condiciones",
     "nav.logo_alt": "Logo de EntityX, aplicación para organizar negocios y empresas",
     "nav.toggle": "Abrir menú de navegación",
-    "hero.title": "ERP para empresas: administra tu negocio desde una sola plataforma.",
+    "hero.title": "ERP inteligente para gestionar y hacer crecer tu empresa.",
     "hero.subtitle":
-      "EntityX centraliza ventas, compras, inventarios, clientes, proveedores y operaciones para ayudarte a gestionar tu empresa de forma organizada y eficiente.",
+      "EntityX centraliza ventas, compras, inventarios, clientes, proveedores y operaciones para ayudarte a gestionar tu empresa de forma organizada y eficiente. Desarrollado en Bolivia. Diseñado para el mundo.",
     "hero.cta": "Solicitar una demostración",
     "hero.whatsapp_message":
       "Hola, vengo de la web de EntityX y quiero solicitar una demostración para mi empresa. Mi nombre es...",
     "hero.cta_pricing": "Conocer funcionalidades",
 
     // SEO
-    "seo.home.title": "EntityX | ERP y Software de Gestión Empresarial en Bolivia",
+    "seo.home.title": "EntityX | ERP y Software de Gestión Empresarial",
     "seo.home.desc":
-      "EntityX es un ERP para empresas que centraliza ventas, compras, inventarios, clientes, proveedores y operaciones en una sola plataforma. Conoce nuestro software de gestión empresarial.",
+      "Centraliza ventas, compras, inventarios, clientes, proveedores y operaciones con EntityX, un ERP multisectorial desarrollado en Bolivia para empresas de todo el mundo.",
     "seo.home.keywords":
-      "ERP Bolivia, ERP para empresas, software de gestión empresarial, sistema ERP, software administrativo, gestión de inventarios, gestión comercial, gestión de sucursales, compras, proveedores, ventas, control operativo",
+      "ERP para empresas, ERP multisectorial, ERP modular, software de gestión empresarial, plataforma de gestión empresarial, gestión integral, ventas, inventarios, compras, clientes, proveedores, operaciones",
 
     "seo.pricing.title": "Precios para organizar tu negocio | EntityX",
     "seo.pricing.desc":
@@ -438,20 +438,20 @@ export const ui = {
     "nav.terms_conditions": "Terms and Conditions",
     "nav.logo_alt": "EntityX logo, an app for organizing businesses and companies",
     "nav.toggle": "Open navigation menu",
-    "hero.title": "Business ERP: manage your company from one platform.",
+    "hero.title": "Smart ERP to manage and grow your business.",
     "hero.subtitle":
-      "EntityX brings sales, purchasing, inventory, customers, suppliers, and operations together to help you manage your company in an organized and efficient way.",
+      "EntityX brings sales, purchasing, inventory, customers, suppliers, and operations together to help you run your company with clarity and order. Developed in Bolivia. Designed for the world.",
     "hero.cta": "Request a demo",
     "hero.whatsapp_message":
       "Hello, I found EntityX online and would like to request a demo for my company. My name is...",
     "hero.cta_pricing": "Explore features",
 
     // SEO
-    "seo.home.title": "EntityX | Business ERP and Management Software in Bolivia",
+    "seo.home.title": "EntityX | Business ERP and Management Software",
     "seo.home.desc":
-      "EntityX is a business ERP that brings sales, purchasing, inventory, customers, suppliers, and operations together on one platform. Explore our business management software.",
+      "Bring sales, purchasing, inventory, customers, suppliers, and operations together with EntityX, a multi-sector ERP developed in Bolivia for businesses around the world.",
     "seo.home.keywords":
-      "ERP Bolivia, ERP for companies, business management software, ERP system, administrative software, inventory management, commercial management, branch management, purchasing, suppliers, sales, operational control",
+      "business ERP, multi-sector ERP, modular ERP, business management software, business management platform, integrated business management, sales, inventory, purchasing, customers, suppliers, operations",
 
     "seo.pricing.title": "Plans to organize your business | EntityX",
     "seo.pricing.desc":
