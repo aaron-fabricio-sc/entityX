@@ -18,8 +18,8 @@ const breadcrumbs = [
   { name: copy.heading, url: currentUrl },
 ];
 const demoMessage = lang === "es"
-  ? "Hola, quiero conocer EntityX y solicitar una demostración para mi empresa."
-  : "Hello, I would like to learn about EntityX and request a demo for my company.";
+  ? "Hola, quiero conocer EntityX y solicitar una demostración para mi negocio o empresa."
+  : "Hello, I would like to learn about EntityX and request a demo for my business or company.";
 ---
 
 <Layout title={copy.seoTitle} description={copy.seoDescription} keywords={copy.keywords} breadcrumbs={breadcrumbs}>
@@ -68,7 +68,7 @@ const demoMessage = lang === "es"
 
         <div class="text-center mt-5">
           <a class="btn btn-primary btn-lg px-4 py-3 rounded-pill" href={`https://wa.me/59170668135?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener noreferrer">
-            {lang === "es" ? "Conversemos sobre tu empresa" : "Talk with us about your company"}
+            {lang === "es" ? "Conversemos sobre tu negocio o empresa" : "Talk with us about your business or company"}
           </a>
         </div>
       </div>

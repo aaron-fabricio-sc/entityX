@@ -1,21 +1,21 @@
 ---
 import { getLangFromUrl, getPathForLang, useTranslations } from '../i18n/utils';
 import DigitalCredential from './DigitalCredential.astro';
+import WorkProcesses from './WorkProcesses.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const moduleCards = [
     { icon: 'bi-people', title: 'erp.clients.title', desc: 'erp.clients.desc' },
-    { icon: 'bi-clipboard2-pulse', title: 'erp.clinical.title', desc: 'erp.clinical.desc' },
     { icon: 'bi-shop', title: 'erp.sales.title', desc: 'erp.sales.desc' },
+    { icon: 'bi-buildings', title: 'erp.branches.title', desc: 'erp.branches.desc' },
     { icon: 'bi-box-seam', title: 'erp.inventory.title', desc: 'erp.inventory.desc' },
     { icon: 'bi-truck', title: 'erp.suppliers.title', desc: 'erp.suppliers.desc' },
-    { icon: 'bi-kanban', title: 'erp.tasks.title', desc: 'erp.tasks.desc' },
     { icon: 'bi-cash-stack', title: 'erp.cash.title', desc: 'erp.cash.desc' },
-    { icon: 'bi-buildings', title: 'erp.branches.title', desc: 'erp.branches.desc' },
     { icon: 'bi-person-lock', title: 'erp.team.title', desc: 'erp.team.desc' },
+    { icon: 'bi-kanban', title: 'erp.tasks.title', desc: 'erp.tasks.desc' },
     { icon: 'bi-graph-up-arrow', title: 'erp.reports.title', desc: 'erp.reports.desc' },
-    { icon: 'bi-box2-heart', title: 'erp.parcels.title', desc: 'erp.parcels.desc' },
+    { icon: 'bi-person-vcard', title: 'erp.memberships.title', desc: 'erp.memberships.desc' },
 ];
 const nicheCards = [
     { icon: 'bi-shop', title: 'biz.commerce', flow: 'biz.commerce.flow', slug: 'comercio-distribucion' },
@@ -172,6 +172,9 @@ const faqItems = Array.from({ length: 8 }, (_, index) => index + 1);
         </div>
     </div>
 </section>
+
+<!-- Work processes connected to inventory and cash -->
+<WorkProcesses />
 
 <!-- Compatible sectors -->
 <section class="py-5 bg-dark-teal">

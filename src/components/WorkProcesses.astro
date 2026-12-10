@@ -1,0 +1,152 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const benefits = [1, 2, 3];
+const columns = [1, 2, 3];
+---
+
+<section id="work-processes" class="work-processes-section py-5">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="badge rounded-pill process-badge px-3 py-2 mb-3">
+          <i class="bi bi-kanban me-2" aria-hidden="true"></i>{t('processes.badge')}
+        </span>
+        <h2 class="display-5 fw-bold text-neon mb-3">{t('processes.title')}</h2>
+        <p class="lead text-light mb-4">{t('processes.desc')}</p>
+
+        <div class="process-benefits">
+          {benefits.map((benefit) => (
+            <article class="process-benefit">
+              <span class="process-benefit__icon" aria-hidden="true">
+                <i class={`bi ${benefit === 1 ? 'bi-list-check' : benefit === 2 ? 'bi-person-check' : 'bi-paperclip'}`}></i>
+              </span>
+              <div>
+                <h3>{t(`processes.benefit${benefit}.title`)}</h3>
+                <p>{t(`processes.benefit${benefit}.desc`)}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="process-demo" aria-label={t('processes.board.aria')}>
+          <header class="process-demo__header">
+            <div>
+              <span class="process-demo__eyebrow">{t('processes.board.eyebrow')}</span>
+              <h3>{t('processes.board.title')}</h3>
+            </div>
+            <span class="process-demo__count"><i class="bi bi-kanban" aria-hidden="true"></i>{t('processes.board.tasks_count')}</span>
+          </header>
+
+          <div class="process-columns">
+            {columns.map((column) => (
+              <section class={`process-column process-column--${column}`}>
+                <header>
+                  <span class="process-column__dot" aria-hidden="true"></span>
+                  <h4>{t(`processes.board.column${column}`)}</h4>
+                  <span class="process-column__number">{column === 2 ? '1' : '0'}</span>
+                </header>
+                {column === 1 && (
+                  <article class="process-task-card">
+                    <span class="process-task-card__code">{t('processes.board.task1.code')}</span>
+                    <strong>{t('processes.board.task1.title')}</strong>
+                    <span class="process-task-card__meta"><i class="bi bi-calendar3" aria-hidden="true"></i>{t('processes.board.task1.meta')}</span>
+                  </article>
+                )}
+                {column === 2 && (
+                  <article class="process-task-card process-task-card--active">
+                    <span class="process-task-card__code">{t('processes.board.task2.code')}</span>
+                    <strong>{t('processes.board.task2.title')}</strong>
+                    <span class="process-task-card__product"><i class="bi bi-box-seam" aria-hidden="true"></i>{t('processes.board.task2.product')}</span>
+                    <span class="process-task-card__meta"><i class="bi bi-person-circle" aria-hidden="true"></i>{t('processes.board.task2.meta')}</span>
+                  </article>
+                )}
+                {column === 3 && (
+                  <article class="process-task-card process-task-card--done">
+                    <span class="process-task-card__code">{t('processes.board.task3.code')}</span>
+                    <strong>{t('processes.board.task3.title')}</strong>
+                    <span class="process-task-card__meta"><i class="bi bi-check-circle" aria-hidden="true"></i>{t('processes.board.task3.meta')}</span>
+                  </article>
+                )}
+              </section>
+            ))}
+          </div>
+
+          <div class="process-links" aria-label={t('processes.connections.title')}>
+            <article class="process-link-card process-link-card--inventory">
+              <span class="process-link-card__icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+              <div>
+                <h4>{t('processes.connections.inventory_title')}</h4>
+                <p>{t('processes.connections.inventory_desc')}</p>
+              </div>
+              <i class="bi bi-arrow-up-right process-link-card__arrow" aria-hidden="true"></i>
+            </article>
+            <article class="process-link-card process-link-card--cash">
+              <span class="process-link-card__icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+              <div>
+                <h4>{t('processes.connections.cash_title')}</h4>
+                <p>{t('processes.connections.cash_desc')}</p>
+              </div>
+              <i class="bi bi-arrow-up-right process-link-card__arrow" aria-hidden="true"></i>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work-processes-section { background: linear-gradient(135deg, #03151c 0%, #08232b 100%); }
+  .process-badge { color: #021014; background: var(--active-color); font-size: .85rem; font-weight: 700; }
+  .process-benefits { display: grid; gap: .75rem; }
+  .process-benefit { display: flex; align-items: flex-start; gap: .85rem; padding: .8rem .9rem; border: 1px solid rgba(148,163,184,.16); border-radius: 12px; background: rgba(2,16,20,.42); }
+  .process-benefit__icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 10px; color: #5eead4; background: rgba(45,212,191,.12); }
+  .process-benefit h3 { margin: 0 0 .15rem; color: #fff; font-size: 1rem; font-weight: 700; }
+  .process-benefit p { margin: 0; color: #cbd5e1; font-size: .9rem; line-height: 1.45; }
+  .process-demo { padding: 1.15rem; border: 1px solid rgba(45,212,191,.3); border-radius: 20px; background: rgba(2,16,20,.78); box-shadow: 0 18px 50px rgba(0,0,0,.24); }
+  .process-demo__header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: 1rem; padding: .15rem .15rem .85rem; border-bottom: 1px solid rgba(45,212,191,.2); }
+  .process-demo__eyebrow { color: #5eead4; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .process-demo__header h3 { margin: .12rem 0 0; color: #fff; font-size: 1.15rem; font-weight: 700; }
+  .process-demo__count { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .6rem; border: 1px solid rgba(45,212,191,.25); border-radius: 999px; color: #b5fff4; background: rgba(45,212,191,.08); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+  .process-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
+  .process-column { min-width: 0; min-height: 205px; padding: .6rem; border: 1px solid rgba(148,163,184,.14); border-radius: 12px; background: rgba(10,31,39,.76); }
+  .process-column > header { display: flex; align-items: center; gap: .35rem; min-height: 27px; margin-bottom: .55rem; }
+  .process-column h4 { flex: 1; margin: 0; color: #d8f3f0; font-size: .73rem; font-weight: 700; }
+  .process-column__dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #94a3b8; }
+  .process-column--2 .process-column__dot { background: #fbbf24; }
+  .process-column--3 .process-column__dot { background: #34d399; }
+  .process-column__number { display: grid; width: 19px; height: 19px; place-items: center; border-radius: 50%; color: #b6c7cb; background: rgba(148,163,184,.12); font-size: .65rem; }
+  .process-task-card { display: grid; gap: .4rem; padding: .65rem; border: 1px solid rgba(148,163,184,.16); border-radius: 10px; background: linear-gradient(145deg,#102a36,#0b202a); box-shadow: 0 5px 14px rgba(0,0,0,.15); }
+  .process-task-card--active { border-color: rgba(251,191,36,.42); }
+  .process-task-card--done { border-color: rgba(52,211,153,.34); }
+  .process-task-card__code { color: #7debdc; font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .process-task-card strong { color: #fff; font-size: .78rem; line-height: 1.25; }
+  .process-task-card__meta,.process-task-card__product { display: flex; align-items: center; gap: .35rem; color: #bdcbd0; font-size: .66rem; }
+  .process-task-card__product { color: #8ee8ff; }
+  .process-links { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: .75rem; }
+  .process-link-card { display: flex; align-items: center; gap: .65rem; min-width: 0; padding: .7rem; border: 1px solid rgba(45,212,191,.24); border-radius: 12px; background: rgba(8,38,43,.82); }
+  .process-link-card--cash { border-color: rgba(96,165,250,.3); }
+  .process-link-card__icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 10px; color: #5eead4; background: rgba(45,212,191,.12); font-size: 1rem; }
+  .process-link-card--cash .process-link-card__icon { color: #93c5fd; background: rgba(96,165,250,.12); }
+  .process-link-card h4 { margin: 0 0 .12rem; color: #eafffb; font-size: .75rem; font-weight: 700; }
+  .process-link-card p { margin: 0; color: #b7c8cd; font-size: .66rem; line-height: 1.35; }
+  .process-link-card__arrow { margin-left: auto; color: #5eead4; font-size: .8rem; }
+  .process-link-card--cash .process-link-card__arrow { color: #93c5fd; }
+  @media (max-width: 991.98px) { .process-demo { padding: .9rem; } }
+  @media (max-width: 575.98px) {
+    .process-demo__header { align-items: flex-start; flex-direction: column; }
+    .process-columns { gap: .35rem; }
+    .process-column { min-height: 190px; padding: .4rem; }
+    .process-column h4 { font-size: .65rem; }
+    .process-column__number { width: 17px; height: 17px; }
+    .process-task-card { padding: .5rem; }
+    .process-task-card strong { font-size: .7rem; }
+    .process-task-card__meta,.process-task-card__product { font-size: .6rem; }
+    .process-links { grid-template-columns: 1fr; }
+  }
+</style>
