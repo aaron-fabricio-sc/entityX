@@ -1,0 +1,65 @@
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    const sections = document.querySelectorAll<HTMLElement>('main > section');
+    const targets: HTMLElement[] = [];
+
+    sections.forEach((section) => {
+      const container = section.querySelector<HTMLElement>(':scope > .container, :scope > .container-fluid');
+      if (!container) return;
+
+      const blocks = section.classList.contains('modules-section')
+        ? Array.from(container.querySelectorAll<HTMLElement>('.modules-heading, .modules-feature-grid, .modules-carousel-controls, .modules-catalog'))
+        : Array.from(container.children).flatMap((child) =>
+            child.classList.contains('row') && child.children.length > 1
+              ? Array.from(child.children)
+              : [child],
+          ).filter((element): element is HTMLElement => element instanceof HTMLElement);
+
+      blocks.forEach((block, index) => {
+        block.classList.add('landing-reveal');
+        block.style.setProperty('--landing-reveal-delay', `${Math.min(index, 3) * 75}ms`);
+        targets.push(block);
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+
+    targets.forEach((target) => observer.observe(target));
+    reducedMotion.addEventListener('change', () => {
+      if (!reducedMotion.matches) return;
+      observer.disconnect();
+      targets.forEach((target) => target.classList.add('is-visible'));
+    });
+  }
+</script>
+
+<style is:global>
+  .landing-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 780ms ease var(--landing-reveal-delay, 0ms),
+      transform 780ms cubic-bezier(.2, .75, .25, 1) var(--landing-reveal-delay, 0ms);
+  }
+
+  .landing-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

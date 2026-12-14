@@ -1,0 +1,183 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const modules = [
+  { icon: 'bi-people', title: 'erp.clients.title', desc: 'erp.clients.desc' },
+  { icon: 'bi-shop', title: 'erp.sales.title', desc: 'erp.sales.desc' },
+  { icon: 'bi-box-seam', title: 'erp.inventory.title', desc: 'erp.inventory.desc' },
+  { icon: 'bi-kanban', title: 'erp.tasks.title', desc: 'erp.tasks.desc' },
+  { icon: 'bi-buildings', title: 'erp.branches.title', desc: 'erp.branches.desc' },
+  { icon: 'bi-truck', title: 'erp.suppliers.title', desc: 'erp.suppliers.desc' },
+  { icon: 'bi-cash-stack', title: 'erp.cash.title', desc: 'erp.cash.desc' },
+  { icon: 'bi-person-badge', title: 'erp.team.title', desc: 'erp.team.desc' },
+  { icon: 'bi-graph-up-arrow', title: 'erp.reports.title', desc: 'erp.reports.desc' },
+  { icon: 'bi-person-vcard', title: 'erp.memberships.title', desc: 'erp.memberships.desc' },
+  { icon: 'bi-heart-pulse', title: 'erp.clinical.title', desc: 'erp.clinical.desc' },
+  { icon: 'bi-box2-heart', title: 'erp.parcels.title', desc: 'erp.parcels.desc' },
+  { icon: 'bi-tools', title: 'modules.services', desc: 'modules.services.desc' },
+  { icon: 'bi-calendar-event', title: 'modules.activities', desc: 'modules.activities.desc' },
+  { icon: 'bi-calendar-check', title: 'modules.attendance', desc: 'modules.attendance.desc' },
+  { icon: 'bi-megaphone', title: 'modules.announcements', desc: 'modules.announcements.desc' },
+] as const;
+---
+
+<section id="features" class="modules-section" aria-labelledby="modules-title">
+  <div class="container">
+    <div class="modules-frame">
+      <div class="modules-frame__glow" aria-hidden="true"></div>
+      <header class="modules-heading">
+        <p class="modules-heading__eyebrow"><span></span>{t('modules.eyebrow')}<span></span></p>
+        <h2 id="modules-title">{t('modules.title')}</h2>
+        <p>{t('modules.subtitle')}</p>
+      </header>
+
+      <div class="modules-feature-grid" data-module-track role="region" aria-roledescription="carousel" aria-label={t('modules.carousel.label')} tabindex="0">
+        {modules.map((module, index) => (
+          <article class="module-feature-card">
+            <span class="module-feature-card__number" aria-hidden="true">0{index + 1}</span>
+            <span class="module-feature-card__icon" aria-hidden="true"><i class={`bi ${module.icon}`}></i></span>
+            <h3>{t(module.title)}</h3>
+            <p>{t(module.desc)}</p>
+            <span class="module-feature-card__line" aria-hidden="true"></span>
+          </article>
+        ))}
+      </div>
+
+      <div class="modules-carousel-controls" data-module-controls data-page-label={t('modules.carousel.page')}>
+        <button class="modules-carousel-arrow" type="button" data-module-previous aria-label={t('modules.carousel.previous')}><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+        <div class="modules-carousel-dots" data-module-dots aria-label={t('modules.carousel.pages')}></div>
+        <button class="modules-carousel-arrow" type="button" data-module-next aria-label={t('modules.carousel.next')}><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="modules-catalog" aria-labelledby="modules-catalog-title">
+        <h3 id="modules-catalog-title">{t('modules.catalog.title')}</h3>
+        <p>{t('modules.catalog.desc')}</p>
+        <ul class="modules-catalog__list">
+          {modules.map((module) => (
+            <li class="modules-catalog__item">
+              <i class={`bi ${module.icon}`} aria-hidden="true"></i>
+              <span>{t(module.title)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-module-track]');
+  const controls = document.querySelector<HTMLElement>('[data-module-controls]');
+  if (track && controls) {
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('.module-feature-card'));
+    const dots = controls.querySelector<HTMLElement>('[data-module-dots]');
+    const catalogItems = Array.from(document.querySelectorAll<HTMLElement>('.modules-catalog__item'));
+    const previous = controls.querySelector<HTMLButtonElement>('[data-module-previous]');
+    const next = controls.querySelector<HTMLButtonElement>('[data-module-next]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeCard = 0;
+    let perPage = 4;
+
+    const visibleCards = () => window.innerWidth <= 575 ? 1 : window.innerWidth <= 1024 ? 2 : 4;
+    const pageCount = () => Math.ceil(cards.length / perPage);
+    const lastCard = () => Math.max(0, cards.length - perPage);
+    const cardPosition = (index: number) => cards[index]?.offsetLeft - cards[0].offsetLeft || 0;
+    const updateControls = () => {
+      if (!dots || !previous || !next) return;
+      previous.disabled = activeCard === 0;
+      next.disabled = activeCard >= lastCard();
+      catalogItems.forEach((item, index) => {
+        item.classList.toggle('is-visible', index >= activeCard && index < activeCard + perPage);
+      });
+      dots.querySelectorAll('button').forEach((dot, index) => {
+        const current = index === Math.floor(activeCard / perPage);
+        dot.classList.toggle('is-active', current);
+        if (current) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+    const goToCard = (index: number, smooth = true) => {
+      activeCard = Math.max(0, Math.min(index, lastCard()));
+      track.scrollTo({ left: cardPosition(activeCard), behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant' });
+      updateControls();
+    };
+    const createDots = () => {
+      if (!dots) return;
+      dots.replaceChildren();
+      for (let index = 0; index < pageCount(); index++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `${controls.dataset.pageLabel} ${index + 1}`);
+        dot.addEventListener('click', () => goToCard(index * perPage));
+        dots.appendChild(dot);
+      }
+      updateControls();
+    };
+    previous?.addEventListener('click', () => goToCard(activeCard - 1));
+    next?.addEventListener('click', () => goToCard(activeCard + 1));
+    track.addEventListener('scroll', () => {
+      const stride = cardPosition(1);
+      if (stride > 0) {
+        activeCard = Math.max(0, Math.min(Math.round(track.scrollLeft / stride), lastCard()));
+        updateControls();
+      }
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      const nextPerPage = visibleCards();
+      const layoutChanged = nextPerPage !== perPage;
+      perPage = nextPerPage;
+      if (layoutChanged) createDots();
+      goToCard(activeCard, false);
+    });
+    perPage = visibleCards();
+    createDots();
+    window.setInterval(() => {
+      if (document.hidden || reducedMotion.matches || cards.length <= perPage || controls.contains(document.activeElement) || track.contains(document.activeElement)) return;
+      goToCard(activeCard >= lastCard() ? 0 : activeCard + 1);
+    }, 4000);
+  }
+</script>
+
+<style>
+  .modules-section { padding: 5rem 0; background: #021014; }
+  .modules-frame { position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.35rem, 4vw, 3.75rem); border: 1px solid rgba(0,243,255,.25); border-radius: 28px; background: radial-gradient(circle at 50% -24%, rgba(0,243,255,.17), transparent 48%), linear-gradient(145deg, #061b24 0%, #031217 65%, #071a24 100%); box-shadow: 0 26px 65px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05); }
+  .modules-frame::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .19; background-image: linear-gradient(rgba(0,243,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,243,255,.12) 1px, transparent 1px); background-size: 36px 36px; mask-image: linear-gradient(180deg, #000, transparent 83%); pointer-events: none; }
+  .modules-frame__glow { position: absolute; top: -100px; left: 50%; width: 450px; height: 220px; transform: translateX(-50%); border-radius: 50%; background: rgba(0,255,200,.14); filter: blur(70px); pointer-events: none; }
+  .modules-heading { position: relative; max-width: 760px; margin: 0 auto 2.6rem; text-align: center; }
+  .modules-heading__eyebrow { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 0 0 .8rem; color: #5eead4; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+  .modules-heading__eyebrow span { width: 24px; height: 2px; background: #00ffc8; box-shadow: 0 0 10px rgba(0,255,200,.75); }
+  .modules-heading h2 { margin: 0 0 .85rem; color: #fff; font-size: clamp(1.85rem, 4vw, 3.2rem); line-height: 1.12; text-wrap: balance; }
+  .modules-heading > p:last-child { margin: 0 auto; color: #c4d7dc; font-size: clamp(.95rem, 1.5vw, 1.1rem); line-height: 1.6; }
+  .modules-feature-grid { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3rem) / 4); gap: 1rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(0,255,200,.55) transparent; padding-bottom: .6rem; }
+  .modules-feature-grid:focus-visible { outline: 2px solid #00ffc8; outline-offset: 4px; }
+  .module-feature-card { scroll-snap-align: start; }
+  .modules-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.1rem; }
+  .modules-carousel-arrow { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(0,243,255,.45); border-radius: 50%; color: #00f3ff; background: rgba(0,243,255,.08); transition: border-color .2s ease, background .2s ease; }
+  .modules-carousel-arrow:hover:not(:disabled) { border-color: #00ffc8; color: #021014; background: #00ffc8; }
+  .modules-carousel-arrow:disabled { opacity: .35; cursor: not-allowed; }
+  .modules-carousel-dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .42rem; max-width: 190px; }
+  .modules-carousel-dots :global(button) { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(166,211,214,.35); transition: width .2s ease, background .2s ease; }
+  .modules-carousel-dots :global(button.is-active) { width: 22px; background: #00ffc8; box-shadow: 0 0 10px rgba(0,255,200,.55); }
+  .modules-carousel-dots :global(button:focus-visible) { outline: 2px solid #00f3ff; outline-offset: 3px; }
+  .module-feature-card { position: relative; display: flex; min-height: 260px; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 1.5rem; border: 1px solid rgba(0,243,255,.2); border-radius: 18px; background: linear-gradient(155deg, rgba(9,42,50,.98), rgba(3,20,27,.98)); box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 12px 28px rgba(0,0,0,.18); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .module-feature-card:hover { transform: translateY(-5px); border-color: rgba(0,255,200,.7); box-shadow: 0 15px 30px rgba(0,255,200,.1), inset 0 1px 0 rgba(255,255,255,.07); }
+  .module-feature-card__number { position: absolute; top: 1.2rem; right: 1.25rem; color: rgba(0,243,255,.33); font-size: .8rem; font-weight: 800; letter-spacing: .12em; }
+  .module-feature-card__icon { display: grid; width: 52px; height: 52px; flex: 0 0 52px; place-items: center; margin-bottom: 1.25rem; border: 1px solid rgba(0,255,200,.52); border-radius: 14px; color: #00ffc8; background: rgba(0,255,200,.1); box-shadow: 0 0 20px rgba(0,255,200,.09); font-size: 1.5rem; }
+  .module-feature-card h3 { margin: 0 0 .55rem; color: #f2fdff; font-size: 1.12rem; line-height: 1.25; }
+  .module-feature-card p { margin: 0 0 1.2rem; color: #b6ccd1; font-size: .92rem; line-height: 1.5; }
+  .module-feature-card__line { width: 44px; height: 2px; margin-top: auto; background: linear-gradient(90deg, #00ffc8, #00f3ff); box-shadow: 0 0 12px rgba(0,243,255,.5); }
+  .modules-catalog { position: relative; margin-top: 2rem; padding-top: 1.65rem; border-top: 1px solid rgba(0,243,255,.2); text-align: center; }
+  .modules-catalog h3 { margin: 0 0 .35rem; color: #f2fdff; font-size: 1.25rem; }
+  .modules-catalog > p { margin: 0 0 1.4rem; color: #a9c7cd; font-size: .92rem; }
+  .modules-catalog__list { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+  .modules-catalog__item { display: inline-flex; align-items: center; gap: .45rem; min-height: 38px; padding: .48rem .85rem; border: 1px solid rgba(0,243,255,.22); border-radius: 999px; color: #d7f1f2; background: rgba(0,243,255,.055); font-size: .84rem; line-height: 1.15; transition: color .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease; }
+  .modules-catalog__item i { color: #00f3ff; }
+  .modules-catalog__item.is-visible { border-color: #00ffc8; color: #021014; background: #00ffc8; box-shadow: 0 0 18px rgba(0,255,200,.42); }
+  .modules-catalog__item.is-visible i { color: #021014; }
+  @media (max-width: 1024px) { .modules-feature-grid { grid-auto-columns: calc((100% - 1rem) / 2); } .module-feature-card { min-height: 225px; } }
+  @media (max-width: 575px) { .modules-section { padding: 3.5rem 0; } .modules-frame { border-radius: 20px; } .modules-heading { margin-bottom: 1.8rem; } .modules-heading__eyebrow { font-size: .64rem; letter-spacing: .12em; } .modules-feature-grid { grid-auto-columns: 100%; gap: .75rem; } .module-feature-card { min-height: 0; padding: 1.2rem; } .module-feature-card__icon { margin-bottom: .9rem; } .modules-catalog { margin-top: 1.8rem; } .modules-catalog__list { gap: .5rem; } .modules-catalog__item { font-size: .78rem; } }
+  @media (prefers-reduced-motion: reduce) { .module-feature-card, .modules-catalog__item { transition: none; } .module-feature-card:hover { transform: none; } }
+</style>

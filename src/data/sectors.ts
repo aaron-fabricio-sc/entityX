@@ -2,6 +2,7 @@ export const sectors = [
   {
     slug: "comercio-distribucion",
     icon: "bi-shop",
+    heroImage: "comercio-distribucion.webp",
     es: {
       seoTitle: "ERP para comercios y distribución | EntityX",
       seoDescription: "Organiza productos, ventas, compras, proveedores, existencias y precios por sucursal con EntityX.",
@@ -13,6 +14,12 @@ export const sectors = [
         { icon: "bi-box-seam", title: "Productos y existencias", description: "Consulta y ajusta el inventario por sucursal. Registra lotes y vencimientos cuando el producto lo requiere." },
         { icon: "bi-truck", title: "Compras y proveedores", description: "Relaciona proveedores con productos y registra la mercadería recibida, su costo y medio de pago." },
         { icon: "bi-cart-check", title: "Ventas y precios", description: "Registra productos, servicios y actividades en una venta; configura precios por sucursal y cantidad." },
+      ],
+      relatedModules: [
+        { icon: "bi-people", title: "Clientes", description: "Conserva los datos de tus clientes y consulta su historial dentro del negocio." },
+        { icon: "bi-person-badge", title: "Recursos humanos", description: "Organiza empleados, asistencia, horarios, sueldos y adelantos." },
+        { icon: "bi-kanban", title: "Procesos de trabajo", description: "Define etapas y responsables para dar seguimiento a pedidos y otras tareas." },
+        { icon: "bi-cash-stack", title: "Gestión financiera", description: "Consulta ingresos y egresos; si utilizas caja, controla sus movimientos por sucursal." },
       ],
       valueTitle: "Una vista más clara del movimiento comercial",
       values: ["Revisa existencias y precios según la sucursal.", "Consulta las entradas, ventas, ajustes y transferencias de productos.", "Mantén relacionados productos, proveedores y movimientos de dinero."],
@@ -29,6 +36,12 @@ export const sectors = [
         { icon: "bi-truck", title: "Purchases and suppliers", description: "Link suppliers to products and record received goods, their cost, and payment method." },
         { icon: "bi-cart-check", title: "Sales and prices", description: "Record products, services, and activities in a sale; set prices by branch and quantity." },
       ],
+      relatedModules: [
+        { icon: "bi-people", title: "Customers", description: "Keep customer details and review their history within your business." },
+        { icon: "bi-person-badge", title: "Human resources", description: "Organize employees, attendance, schedules, salaries, and advances." },
+        { icon: "bi-kanban", title: "Work processes", description: "Define stages and assignees to follow orders and other tasks." },
+        { icon: "bi-cash-stack", title: "Financial management", description: "Review income and expenses; if you use cash registers, track movements by branch." },
+      ],
       valueTitle: "A clearer view of commercial activity",
       values: ["Review stock and prices by branch.", "Check product entries, sales, adjustments, and transfers.", "Keep products, suppliers, and money movements connected."],
     },
@@ -36,6 +49,7 @@ export const sectors = [
   {
     slug: "empresas-servicios",
     icon: "bi-briefcase",
+    heroImage: "empresas-servicios.webp",
     es: {
       seoTitle: "Software de gestión para empresas de servicios | EntityX",
       seoDescription: "Organiza clientes, servicios, ventas, equipo y procesos diarios de tu empresa con EntityX.",
@@ -47,6 +61,12 @@ export const sectors = [
         { icon: "bi-people", title: "Clientes y ventas", description: "Guarda datos de clientes y registra ventas de servicios junto con productos o actividades cuando corresponda." },
         { icon: "bi-kanban", title: "Procesos de trabajo", description: "Define procesos y sus etapas, asigna responsables y deja constancia de los avances y documentos." },
         { icon: "bi-buildings", title: "Equipo y sucursales", description: "Organiza empleados, accesos y operaciones de acuerdo con las sucursales donde trabaja cada persona." },
+      ],
+      relatedModules: [
+        { icon: "bi-person-badge", title: "Asistencia y pagos del personal", description: "Registra horarios, entradas, salidas, sueldos y adelantos del equipo." },
+        { icon: "bi-box-seam", title: "Materiales e inventario", description: "Controla los productos e insumos que necesitas para prestar tus servicios." },
+        { icon: "bi-cash-stack", title: "Ingresos y egresos", description: "Consulta movimientos financieros y, si utilizas caja, organiza los cobros por sucursal." },
+        { icon: "bi-graph-up-arrow", title: "Reportes", description: "Revisa registros y resultados de la operación para tomar decisiones con más claridad." },
       ],
       valueTitle: "Cada operación queda registrada",
       values: ["Consulta quién registró una venta o movimiento.", "Da seguimiento al trabajo pendiente y sus responsables.", "Usa una o varias sucursales según la organización del negocio."],
@@ -63,6 +83,12 @@ export const sectors = [
         { icon: "bi-kanban", title: "Work processes", description: "Define processes and stages, assign people, and record progress and documents." },
         { icon: "bi-buildings", title: "Team and branches", description: "Organize employees, access, and operations around the branches where each person works." },
       ],
+      relatedModules: [
+        { icon: "bi-person-badge", title: "Staff attendance and pay", description: "Record schedules, arrivals, departures, salaries, and advances for your team." },
+        { icon: "bi-box-seam", title: "Supplies and inventory", description: "Track the products and supplies needed to deliver your services." },
+        { icon: "bi-cash-stack", title: "Income and expenses", description: "Review financial movements and, if you use cash registers, organize payments by branch." },
+        { icon: "bi-graph-up-arrow", title: "Reports", description: "Review operational records and results to make clearer decisions." },
+      ],
       valueTitle: "Every operation has a record",
       values: ["See who recorded a sale or movement.", "Follow pending work and its assignees.", "Use one or more branches to fit your business structure."],
     },
@@ -70,6 +96,7 @@ export const sectors = [
   {
     slug: "produccion-talleres",
     icon: "bi-tools",
+    heroImage: "produccion-talleres.webp",
     es: {
       seoTitle: "Gestión de procesos para producción y talleres | EntityX",
       seoDescription: "Da seguimiento a trabajos, etapas, responsables, documentos y materiales en talleres y producción con EntityX.",
@@ -81,6 +108,12 @@ export const sectors = [
         { icon: "bi-kanban", title: "Etapas configurables", description: "Define procesos de trabajo y controla el avance de cada tarea según las etapas de tu negocio." },
         { icon: "bi-person-check", title: "Responsables y evidencias", description: "Asigna quién trabaja en cada tarea y adjunta documentos o notas al avanzar entre etapas." },
         { icon: "bi-box-seam", title: "Materiales y cobros", description: "Relaciona las tareas con productos usados, adelantos y saldos pendientes cuando corresponda." },
+      ],
+      relatedModules: [
+        { icon: "bi-people", title: "Clientes y pedidos", description: "Vincula los trabajos con clientes para consultar sus datos y el avance de cada pedido." },
+        { icon: "bi-truck", title: "Compras y proveedores", description: "Registra la mercadería que llega al taller y los proveedores relacionados." },
+        { icon: "bi-person-badge", title: "Personal y asistencia", description: "Organiza al equipo de producción, sus horarios, asistencia y pagos." },
+        { icon: "bi-buildings", title: "Trabajo por sucursal", description: "Consulta tareas, existencias y operaciones según la sucursal donde se realizan." },
       ],
       valueTitle: "Visibilidad sobre el trabajo en curso",
       values: ["Identifica en qué etapa está cada pedido.", "Consulta quién realizó los avances registrados.", "Revisa materiales asociados y cobros de la tarea."],
@@ -97,6 +130,12 @@ export const sectors = [
         { icon: "bi-person-check", title: "Assignees and evidence", description: "Assign each task and attach documents or notes when moving between stages." },
         { icon: "bi-box-seam", title: "Materials and payments", description: "Link tasks to used products, advances, and remaining balances when applicable." },
       ],
+      relatedModules: [
+        { icon: "bi-people", title: "Customers and orders", description: "Link jobs to customers to review their details and the progress of each order." },
+        { icon: "bi-truck", title: "Purchases and suppliers", description: "Record goods received at the workshop and their related suppliers." },
+        { icon: "bi-person-badge", title: "Staff and attendance", description: "Organize the production team, schedules, attendance, and payments." },
+        { icon: "bi-buildings", title: "Branch operations", description: "Review tasks, stock, and operations by the branch where they take place." },
+      ],
       valueTitle: "Visibility into work in progress",
       values: ["See the stage of each order.", "Check who recorded each progress update.", "Review related materials and task payments."],
     },
@@ -104,6 +143,7 @@ export const sectors = [
   {
     slug: "salud-consultorios",
     icon: "bi-heart-pulse",
+    heroImage: "salud-consultorios.webp",
     es: {
       seoTitle: "Gestión de pacientes para consultorios | EntityX",
       seoDescription: "Registra pacientes, historias médicas, exámenes físicos y reconsultas en EntityX.",
@@ -115,6 +155,12 @@ export const sectors = [
         { icon: "bi-person-vcard", title: "Ficha del paciente", description: "Registra los datos personales y la información adicional definida para pacientes." },
         { icon: "bi-clipboard2-pulse", title: "Historia y exámenes", description: "Completa la historia médica y guarda exámenes físicos relacionados con sus atenciones." },
         { icon: "bi-file-earmark-medical", title: "Reconsultas e informes", description: "Registra consultas posteriores y genera informes para consultar o descargar." },
+      ],
+      relatedModules: [
+        { icon: "bi-receipt", title: "Cobros por atención", description: "Registra servicios y procedimientos de cada atención, sus pagos y saldos pendientes." },
+        { icon: "bi-box-seam", title: "Inventario de insumos", description: "Consulta existencias y registra ingresos de productos e insumos por sucursal." },
+        { icon: "bi-person-badge", title: "Personal médico y asistencia", description: "Organiza profesionales, horarios, asistencia y pagos al equipo." },
+        { icon: "bi-buildings", title: "Sucursales de atención", description: "Mantén separadas las operaciones y existencias de cada sede." },
       ],
       valueTitle: "Un historial relacionado con sus atenciones",
       values: ["Consulta la historia y las atenciones desde la ficha del paciente.", "Registra una o varias reconsultas relacionadas al historial.", "Asigna al profesional responsable de cada atención."],
@@ -131,6 +177,12 @@ export const sectors = [
         { icon: "bi-clipboard2-pulse", title: "History and examinations", description: "Complete the medical history and save physical examinations related to visits." },
         { icon: "bi-file-earmark-medical", title: "Follow-ups and reports", description: "Record later consultations and generate reports to view or download." },
       ],
+      relatedModules: [
+        { icon: "bi-receipt", title: "Payments by visit", description: "Record services and procedures for each visit, their payments, and outstanding balances." },
+        { icon: "bi-box-seam", title: "Supply inventory", description: "Check stock and record incoming products and supplies by branch." },
+        { icon: "bi-person-badge", title: "Medical staff and attendance", description: "Organize professionals, schedules, attendance, and staff payments." },
+        { icon: "bi-buildings", title: "Care locations", description: "Keep operations and stock organized by location." },
+      ],
       valueTitle: "A history connected to patient visits",
       values: ["View the history and visits from the patient profile.", "Record one or more follow-up consultations linked to the history.", "Assign a professional to each visit."],
     },
@@ -138,6 +190,7 @@ export const sectors = [
   {
     slug: "educacion-academias",
     icon: "bi-book",
+    heroImage: "educacion-academias.webp",
     es: {
       seoTitle: "Software de gestión para academias | EntityX",
       seoDescription: "Organiza clientes, planes, actividades, cobros y sucursales para academias con EntityX.",
@@ -149,6 +202,12 @@ export const sectors = [
         { icon: "bi-people", title: "Clientes y planes", description: "Registra clientes y, si tu modelo lo requiere, organiza planes y pagos de membresía." },
         { icon: "bi-calendar-event", title: "Actividades y servicios", description: "Publica y administra actividades que pueden registrarse junto con servicios y productos en ventas." },
         { icon: "bi-cash-stack", title: "Cobros y sucursales", description: "Registra ventas y consulta operaciones según la sucursal seleccionada." },
+      ],
+      relatedModules: [
+        { icon: "bi-person-badge", title: "Personal y asistencia", description: "Organiza instructores y personal administrativo, sus horarios, asistencia y pagos." },
+        { icon: "bi-box-seam", title: "Productos e inventario", description: "Controla materiales y productos que vendes o usas en tus actividades." },
+        { icon: "bi-kanban", title: "Procesos internos", description: "Define etapas y responsables para dar seguimiento a las tareas del centro." },
+        { icon: "bi-graph-up-arrow", title: "Reportes", description: "Consulta registros de clientes, ventas y operación para organizar mejor tu trabajo." },
       ],
       valueTitle: "Una base ordenada para la operación diaria",
       values: ["Centraliza los datos de clientes.", "Registra actividades y sus cobros.", "Organiza personal y sucursales según tu estructura."],
@@ -165,6 +224,12 @@ export const sectors = [
         { icon: "bi-calendar-event", title: "Activities and services", description: "Publish and manage activities that can be recorded with services and products in sales." },
         { icon: "bi-cash-stack", title: "Payments and branches", description: "Record sales and review operations by selected branch." },
       ],
+      relatedModules: [
+        { icon: "bi-person-badge", title: "Staff and attendance", description: "Organize instructors and administrative staff, schedules, attendance, and payments." },
+        { icon: "bi-box-seam", title: "Products and inventory", description: "Track supplies and products you sell or use in activities." },
+        { icon: "bi-kanban", title: "Internal processes", description: "Define stages and assignees to follow your center's tasks." },
+        { icon: "bi-graph-up-arrow", title: "Reports", description: "Review customer, sales, and operational records to organize work more clearly." },
+      ],
       valueTitle: "An organized foundation for daily operations",
       values: ["Centralize customer details.", "Record activities and their payments.", "Organize staff and branches around your structure."],
     },
@@ -172,6 +237,7 @@ export const sectors = [
   {
     slug: "gimnasios-clubes",
     icon: "bi-trophy",
+    heroImage: "gimnasios-clubes.webp",
     es: {
       seoTitle: "Software de gestión para gimnasios y clubes | EntityX",
       seoDescription: "Administra clientes, membresías, pagos, actividades y verificación de acceso con QR en EntityX.",
@@ -183,6 +249,12 @@ export const sectors = [
         { icon: "bi-card-checklist", title: "Planes y pagos", description: "Configura membresías y consulta los pagos y vigencias de cada cliente." },
         { icon: "bi-qr-code-scan", title: "Credencial y acceso", description: "Verifica membresías con una credencial QR o buscando al cliente por su documento." },
         { icon: "bi-cart-check", title: "Ventas y actividades", description: "Registra productos, servicios y actividades, además de las operaciones habituales del negocio." },
+      ],
+      relatedModules: [
+        { icon: "bi-person-badge", title: "Recursos humanos", description: "Controla empleados, entrenadores, asistencia, horarios y pagos al personal." },
+        { icon: "bi-box-seam", title: "Inventario y compras", description: "Administra productos de venta, existencias por sucursal y mercadería recibida." },
+        { icon: "bi-buildings", title: "Sucursales", description: "Organiza clientes, empleados y operaciones según cada ubicación." },
+        { icon: "bi-graph-up-arrow", title: "Finanzas y reportes", description: "Consulta cobros, movimientos y reportes para revisar la operación del gimnasio." },
       ],
       valueTitle: "Funciones deportivas dentro de una gestión más amplia",
       values: ["Consulta información y pagos de los clientes.", "Verifica el acceso según la membresía configurada.", "Mantén ventas, inventario, personal y caja conectados a la operación."],
@@ -198,6 +270,12 @@ export const sectors = [
         { icon: "bi-card-checklist", title: "Plans and payments", description: "Configure memberships and review each customer's payments and validity." },
         { icon: "bi-qr-code-scan", title: "Credential and access", description: "Check memberships with a QR credential or by looking up a customer by document number." },
         { icon: "bi-cart-check", title: "Sales and activities", description: "Record products, services, and activities alongside regular business operations." },
+      ],
+      relatedModules: [
+        { icon: "bi-person-badge", title: "Human resources", description: "Track employees, trainers, attendance, schedules, and staff payments." },
+        { icon: "bi-box-seam", title: "Inventory and purchasing", description: "Manage products for sale, stock by branch, and received goods." },
+        { icon: "bi-buildings", title: "Branches", description: "Organize customers, employees, and operations by location." },
+        { icon: "bi-graph-up-arrow", title: "Finances and reports", description: "Review payments, movements, and reports to follow gym operations." },
       ],
       valueTitle: "Sports features within broader business management",
       values: ["Review customer details and payments.", "Check access based on configured memberships.", "Connect sales, inventory, staff, and cash to daily operations."],

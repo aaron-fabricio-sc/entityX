@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
 import Footer from '../components/Footer.astro';
 // import { languages } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -21,5 +22,6 @@ const t = useTranslations(lang);
     <main>
         <Features />
     </main>
+    <ScrollReveal />
     <Footer />
 </Layout>

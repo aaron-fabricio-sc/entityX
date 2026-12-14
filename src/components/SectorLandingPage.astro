@@ -2,12 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "./Navbar.astro";
 import Footer from "./Footer.astro";
-import { getPathForLang } from "../i18n/utils";
+import { getPathForLang, useTranslations } from "../i18n/utils";
 import type { sectors } from "../data/sectors";
 
 type Sector = (typeof sectors)[number];
 const { sector, lang } = Astro.props as { sector: Sector; lang: "es" | "en" };
 const copy = sector[lang];
+const heroImagePath = `${import.meta.env.BASE_URL}imagenes/sectors/${sector.heroImage}`;
+const t = useTranslations(lang);
 const homePath = getPathForLang(lang);
 const routePrefix = lang === "en" ? "/en" : "";
 const siteOrigin = Astro.site ?? Astro.url;
@@ -25,19 +27,22 @@ const demoMessage = lang === "es"
 <Layout title={copy.seoTitle} description={copy.seoDescription} keywords={copy.keywords} breadcrumbs={breadcrumbs}>
   <Navbar />
   <main>
-    <section class="sector-hero text-center text-white">
-      <div class="container">
-        <span class="sector-hero__icon" aria-hidden="true"><i class={`bi ${sector.icon}`}></i></span>
-        <p class="sector-hero__eyebrow">EntityX · {lang === "es" ? "Gestión empresarial" : "Business management"}</p>
-        <h1 class="text-gradient fw-bold">{copy.heading}</h1>
-        <p class="sector-hero__intro mx-auto">{copy.intro}</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
-          <a class="btn btn-primary btn-lg px-4 py-3 rounded-pill" href={`https://wa.me/59170668135?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener noreferrer">
-            {lang === "es" ? "Solicitar una demostración" : "Request a demo"}
-          </a>
-          <a class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill" href={`${homePath}/#features`}>
-            {lang === "es" ? "Ver módulos de EntityX" : "Explore EntityX modules"}
-          </a>
+    <section class="sector-hero text-white">
+      <img class="sector-hero__image" src={heroImagePath} alt="" width="1774" height="897" loading="eager" fetchpriority="high" decoding="async" />
+      <div class="container sector-hero__content">
+        <div class="sector-hero__copy">
+          <span class="sector-hero__icon" aria-hidden="true"><i class={`bi ${sector.icon}`}></i></span>
+          <p class="sector-hero__eyebrow">EntityX · {lang === "es" ? "Gestión empresarial" : "Business management"}</p>
+          <h1 class="text-gradient fw-bold">{copy.heading}</h1>
+          <p class="sector-hero__intro">{copy.intro}</p>
+          <div class="sector-hero__actions d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-primary btn-lg px-4 py-3 rounded-pill" href={`https://wa.me/59170668135?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener noreferrer">
+              {lang === "es" ? "Solicitar una demostración" : "Request a demo"}
+            </a>
+            <a class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill" href={`${homePath}/#features`}>
+              {lang === "es" ? "Ver módulos de EntityX" : "Explore EntityX modules"}
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -57,6 +62,25 @@ const demoMessage = lang === "es"
               </article>
             </div>
           ))}
+        </div>
+
+        <div class="sector-related mt-5">
+          <div class="text-center mb-4">
+            <span class="sector-related__eyebrow">{t('sector.related.eyebrow')}</span>
+            <h2 class="h2 fw-bold text-neon mt-2 mb-2">{t('sector.related.title')}</h2>
+            <p class="sector-related__intro mx-auto mb-0">{t('sector.related.desc')}</p>
+          </div>
+          <div class="row g-3">
+            {copy.relatedModules.map((module) => (
+              <div class="col-sm-6 col-xl-3">
+                <article class="sector-module sector-module--related h-100 rounded-4 p-3">
+                  <i class={`bi ${module.icon} sector-module--related__icon`} aria-hidden="true"></i>
+                  <h3 class="h5 fw-bold text-white">{module.title}</h3>
+                  <p class="text-light mb-0">{module.description}</p>
+                </article>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div class="sector-value mx-auto mt-5 p-4 p-lg-5 rounded-4">
@@ -79,12 +103,42 @@ const demoMessage = lang === "es"
 
 <style>
   .sector-hero {
-    min-height: 64vh;
+    position: relative;
+    isolation: isolate;
+    min-height: min(780px, 88vh);
     display: flex;
     align-items: center;
-    padding: 8rem 0 4rem;
-    background: radial-gradient(circle at 50% 42%, rgba(0, 243, 255, .13), transparent 42%), var(--nav-color, #021014);
+    overflow: hidden;
+    padding: 9rem 0 5rem;
+    background: #021014;
   }
+  .sector-hero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .sector-hero::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(2, 16, 20, .95) 0%, rgba(2, 16, 20, .83) 36%, rgba(2, 16, 20, .38) 69%, rgba(2, 16, 20, .12) 100%), linear-gradient(0deg, rgba(2, 16, 20, .85), transparent 30%);
+    content: "";
+  }
+  .sector-hero::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, .65), transparent);
+    content: "";
+  }
+  .sector-hero__content { position: relative; }
+  .sector-hero__copy { max-width: 720px; }
   .sector-hero__icon {
     display: inline-grid;
     width: 4rem;
@@ -98,15 +152,32 @@ const demoMessage = lang === "es"
     font-size: 1.8rem;
   }
   .sector-hero__eyebrow { color: var(--active-color, #00ffc8); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .sector-hero h1 { max-width: 940px; margin: 0 auto 1.25rem; font-size: clamp(2.2rem, 5vw, 4rem); }
-  .sector-hero__intro { max-width: 780px; color: #e2f3f6; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.65; }
+  .sector-hero h1 { margin: 0 0 1.25rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.12; }
+  .sector-hero__intro { max-width: 650px; color: #e2f3f6; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.65; }
   .sector-module { border: 1px solid rgba(0, 243, 255, .13); background: rgba(5, 25, 33, .86); }
+  .sector-related { padding-top: 2.5rem; border-top: 1px solid rgba(0, 243, 255, .18); }
+  .sector-related__eyebrow { color: var(--active-color, #00ffc8); font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+  .sector-related__intro { max-width: 690px; color: #bad3d8; line-height: 1.6; }
+  .sector-module--related { border: 1px solid rgba(0, 243, 255, .2); background: rgba(0, 243, 255, .045); transition: border-color .2s ease, transform .2s ease; }
+  .sector-module--related:hover { border-color: rgba(0, 255, 200, .6); transform: translateY(-3px); }
+  .sector-module--related__icon { display: inline-block; margin-bottom: .75rem; color: var(--active-color, #00ffc8); font-size: 1.6rem; }
+  .sector-module--related h3 { margin-bottom: .5rem; }
+  .sector-module--related p { font-size: .93rem; line-height: 1.5; }
   .sector-value { max-width: 900px; border: 1px solid rgba(0, 243, 255, .23); background: rgba(5, 25, 33, .8); }
   .sector-value__list { display: grid; gap: .9rem; padding: 0; list-style: none; }
   .sector-value__list li { display: flex; align-items: flex-start; gap: .7rem; color: #e2f3f6; }
   .sector-value__list i { flex: 0 0 auto; color: var(--active-color, #00ffc8); }
+  @media (max-width: 767.98px) {
+    .sector-hero { min-height: 650px; padding: 8rem 0 4rem; text-align: center; }
+    .sector-hero__image { object-position: 67% center; }
+    .sector-hero::before { background: linear-gradient(0deg, rgba(2, 16, 20, .96) 0%, rgba(2, 16, 20, .76) 60%, rgba(2, 16, 20, .42) 100%); }
+    .sector-hero__icon { margin-right: auto; margin-left: auto; }
+    .sector-hero__intro { margin-right: auto; margin-left: auto; }
+    .sector-hero__actions { justify-content: center; }
+  }
   @media (max-width: 575.98px) {
-    .sector-hero { min-height: 0; padding: 7rem 0 3rem; }
+    .sector-hero { min-height: 620px; }
     .sector-hero .btn { width: 100%; }
   }
+  @media (prefers-reduced-motion: reduce) { .sector-module--related { transition: none; } .sector-module--related:hover { transform: none; } }
 </style>
