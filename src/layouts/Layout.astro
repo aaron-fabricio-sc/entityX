@@ -2,6 +2,7 @@
 import '../styles/global.scss';
 import { getLangFromUrl } from '../i18n/utils';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
 
 interface Props {
 	title: string;
@@ -154,6 +155,7 @@ const structuredData = [
 	</head>
 	<body class="bg-body text-body">
 		<slot />
+		<ScrollReveal />
 		<WhatsAppFloat />
 		
         <!-- Bootstrap JS CDN -->

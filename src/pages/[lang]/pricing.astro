@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import TrialOffer from '../../components/TrialOffer.astro';
+import PricingBenefits from '../../components/PricingBenefits.astro';
 import { useTranslations } from '../../i18n/utils';
 
 export function getStaticPaths() {
@@ -26,14 +27,6 @@ let plans: any[] = [
   { name: loadingText, clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-5" }
 ];
 
-const features = [
-    { icon: 'bi-card-checklist', title: t('pricing.inc1.title'), desc: t('pricing.inc1.desc') },
-    { icon: 'bi-stoplights', title: t('pricing.inc2.title'), desc: t('pricing.inc2.desc') },
-    { icon: 'bi-person-badge', title: t('pricing.inc3.title'), desc: t('pricing.inc3.desc') },
-    { icon: 'bi-cart-plus', title: t('pricing.inc4.title'), desc: t('pricing.inc4.desc') },
-    { icon: 'bi-clock-history', title: t('pricing.inc5.title'), desc: t('pricing.inc5.desc') },
-    { icon: 'bi-shield-lock', title: t('pricing.inc6.title'), desc: t('pricing.inc6.desc') },
-];
 ---
 
 <Layout 
@@ -91,51 +84,7 @@ const features = [
             </div>
         </section>
 
-        <!-- What includes -->
-        <section class="py-5 bg-dark-teal text-light">
-            <div class="container">
-                <h2 class="text-center text-gradient mb-5">{t('pricing.includes.title')}</h2>
-                <div class="row g-4">
-                    {features.map(f => (
-                        <div class="col-md-6 col-lg-4">
-                            <div class="d-flex align-items-start p-4 border border-secondary rounded-4 h-100 bg-sidebar hover-scale pricing-include-card">
-                                <i class={`bi ${f.icon} fs-2 text-neon me-3`}></i>
-                                <div>
-                                    <h5 class={`text-white ${f.desc ? 'mb-2' : 'mb-0'}`}>{f.title}</h5>
-                                    {f.desc && <p class="text-secondary small mb-0">{f.desc}</p>}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <!-- Why Annual & Flexibility -->
-        <section class="py-5 bg-body">
-            <div class="container">
-                <div class="row g-5 align-items-center">
-                    <div class="col-lg-4">
-                        <div class="p-5 bg-sidebar rounded-4 shadow-sm border border-success h-100">
-                             <h3 class="text-success mb-4"><i class="bi bi-calendar-check me-2"></i> {t('pricing.annual.title')}</h3>
-                             <p class="text-light small">{t('pricing.annual.desc')}</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                         <div class="p-5 bg-sidebar rounded-4 shadow-sm border border-primary h-100">
-                             <h3 class="text-primary mb-4"><i class="bi bi-arrows-expand me-2"></i> {t('pricing.flex.title')}</h3>
-                             <p class="text-light small">{t('pricing.flex.desc')}</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="p-5 bg-sidebar rounded-4 shadow-sm border border-info h-100">
-                            <h3 class="text-info mb-4"><i class="bi bi-eye me-2"></i> {t('pricing.transparency.title')}</h3>
-                            <p class="text-light small">{t('pricing.transparency.desc')}</p>
-                       </div>
-                   </div>
-                </div>
-            </div>
-        </section>
+        <PricingBenefits lang={lang as 'es' | 'en'} />
 
     </main>
 

@@ -175,6 +175,125 @@ h6 {
   }
 }
 
+// Reuse the moving border from the Partners cards without replacing each card's own surface.
+main :is(
+  .card:not(.card-neon-animated),
+  .module-feature-card,
+  .workflow-card,
+  .inventory-benefit,
+  .niche-card,
+  .process-benefit,
+  .process-task-card,
+  .process-link-card,
+  .credential-benefit,
+  .credential-preview,
+  .credential-verification-note,
+  .credential-verification-options article,
+  .purpose-card,
+  .sector-module:not(.card-neon-animated),
+  .pricing-benefit-card,
+  .tracking-result,
+  .tracking-form,
+  .cards article,
+  .role-list article
+) {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
+
+  &:hover,
+  &:focus-within {
+    border-color: transparent !important;
+  }
+}
+
+main .card-neon-animated:hover,
+main .card-neon-animated:focus-within,
+main .purpose-statement__card {
+  border-color: transparent !important;
+}
+
+main :is(
+  .card:not(.card-neon-animated),
+  .module-feature-card,
+  .workflow-card,
+  .inventory-benefit,
+  .niche-card,
+  .process-benefit,
+  .process-task-card,
+  .process-link-card,
+  .credential-benefit,
+  .credential-preview,
+  .credential-verification-note,
+  .credential-verification-options article,
+  .purpose-card,
+  .sector-module:not(.card-neon-animated),
+  .pricing-benefit-card,
+  .tracking-result,
+  .tracking-form,
+  .cards article,
+  .role-list article
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent 20%, vars.$active-color, transparent 80%);
+  background-size: 200% 200%;
+  animation: neon-border-flow 3s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+// The mission and vision statement cards already use ::before for their image overlay.
+main .purpose-statement__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent 20%, vars.$active-color, transparent 80%);
+  background-size: 200% 200%;
+  animation: neon-border-flow 3s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-neon-animated::before,
+  main .purpose-statement__card::after,
+  main :is(
+    .card:not(.card-neon-animated),
+    .module-feature-card,
+    .workflow-card,
+    .inventory-benefit,
+    .niche-card,
+    .process-benefit,
+    .process-task-card,
+    .process-link-card,
+    .credential-benefit,
+    .credential-preview,
+    .credential-verification-note,
+    .credential-verification-options article,
+    .purpose-card,
+    .sector-module:not(.card-neon-animated),
+    .pricing-benefit-card,
+    .tracking-result,
+    .tracking-form,
+    .cards article,
+    .role-list article
+  )::before {
+    animation: none;
+  }
+}
+
 @media (max-width: 767.98px) {
   body {
     font-size: 0.95rem;

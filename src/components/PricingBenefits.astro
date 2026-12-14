@@ -1,0 +1,120 @@
+---
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const t = useTranslations(Astro.props.lang);
+const benefits = [
+  { icon: 'bi-calendar-check', title: t('pricing.annual.title'), description: t('pricing.annual.desc') },
+  { icon: 'bi-arrows-expand', title: t('pricing.flex.title'), description: t('pricing.flex.desc') },
+  { icon: 'bi-eye', title: t('pricing.transparency.title'), description: t('pricing.transparency.desc') },
+];
+---
+
+<section class="pricing-benefits py-5 bg-dark-teal text-light" aria-label={Astro.props.lang === 'en' ? 'Plan benefits' : 'Beneficios de los planes'}>
+  <div class="container">
+    <div class="row g-4">
+      {benefits.map((benefit) => (
+        <div class="col-lg-4">
+          <article class="pricing-benefit-card h-100 rounded-4">
+            <span class="pricing-benefit-icon" aria-hidden="true"><i class={`bi ${benefit.icon}`}></i></span>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.description}</p>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-benefit-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 240px;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid rgba(0, 255, 200, .48);
+    background: linear-gradient(145deg, #08232b, #04171e 72%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 12px 30px rgba(0, 0, 0, .22);
+    transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+  }
+
+  .pricing-benefit-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 20%, rgba(0, 255, 200, .12) 48%, transparent 70%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  :global(.landing-reveal.is-visible) .pricing-benefit-card::after {
+    animation: benefit-shine 1.1s ease .55s both;
+  }
+
+  .pricing-benefit-card:hover {
+    transform: translateY(-8px);
+    border-color: #00ffc8;
+    box-shadow: 0 18px 36px rgba(0, 255, 200, .16), inset 0 1px 0 rgba(255, 255, 255, .1);
+  }
+
+  .pricing-benefit-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0, 255, 200, .5);
+    border-radius: .8rem;
+    color: #00ffc8;
+    background: rgba(0, 255, 200, .08);
+    font-size: 1.35rem;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+
+  :global(.landing-reveal.is-visible) .pricing-benefit-icon {
+    animation: benefit-icon-pop .7s cubic-bezier(.2, 1.4, .35, 1) .35s both;
+  }
+
+  .pricing-benefit-card:hover .pricing-benefit-icon {
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 0 24px rgba(0, 255, 200, .25);
+  }
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #00ffc8;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #e8f4f5;
+    line-height: 1.6;
+  }
+
+  @keyframes benefit-shine {
+    to { transform: translateX(120%); }
+  }
+
+  @keyframes benefit-icon-pop {
+    from { opacity: 0; transform: translateY(12px) scale(.65) rotate(-15deg); }
+    to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  }
+
+  @media (max-width: 991.98px) {
+    .pricing-benefit-card { min-height: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pricing-benefit-card, .pricing-benefit-icon { transition: none; }
+    .pricing-benefit-card:hover, .pricing-benefit-card:hover .pricing-benefit-icon { transform: none; }
+    :global(.landing-reveal.is-visible) .pricing-benefit-card::after,
+    :global(.landing-reveal.is-visible) .pricing-benefit-icon { animation: none; }
+  }
+</style>
