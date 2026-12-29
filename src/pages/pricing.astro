@@ -10,11 +10,14 @@ const lang = "es";
 const t = useTranslations(lang);
 
 let plans: any[] = [
-  { name: "Cargando...", description: "...", max_clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-0" },
-  { name: "Cargando...", description: "...", max_clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-1" },
-  { name: "Cargando...", description: "...", max_clients: "...", monthly: "...", yearly: "...", featured: true,  id: "plan-2" },
-  { name: "Cargando...", description: "...", max_clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-3" },
-  { name: "Cargando...", description: "...", max_clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-4" }
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-0" },
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-1" },
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-2" },
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-3" },
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-4" },
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-5" },
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-6" },
+  { name: "Cargando...", description: "...", max_branches: "...", featured: false, id: "plan-7" }
 ];
 
 ---
@@ -62,23 +65,22 @@ let plans: any[] = [
                       <span class="plan-description">{plan.description}</span>
                     </p>
                     <div class="mb-3">
-                      <span class="badge bg-transparent border border-primary text-neon plan-max-clients px-3 py-2 fw-medium fs-6">
-                        <i class="bi bi-people-fill me-1"></i> <span class="plan-max-clients-text">{plan.max_clients}</span>
+                      <span class="badge bg-transparent border border-primary text-neon plan-max-branches px-3 py-2 fw-medium fs-6">
+                        <i class="bi bi-building me-1"></i> <span class="plan-max-branches-text">{plan.max_branches}</span>
                       </span>
                     </div>
                   </div>
                   <div class="card-body">
-                    <h2 class="card-title display-6 fw-bold text-white mb-0 plan-monthly">
-                      {plan.monthly}
-                    </h2>
-                    <p class="text-secondary small mb-3">
-                      {t("pricing.table.monthly")}
-                    </p>
-
-                    <h3 class="card-title h4 text-neon mb-0 plan-yearly">{plan.yearly}</h3>
-                    <p class="text-secondary small">
-                      {t("pricing.table.yearly")}
-                    </p>
+                    <div class="price-block mb-3">
+                      <span class="small text-info d-block">{t("pricing.table.monthly")}</span>
+                      <h2 class="card-title display-6 fw-bold text-white mb-0 plan-monthly-usd"></h2>
+                      <p class="small text-light mb-0 plan-monthly-local"></p>
+                    </div>
+                    <div class="price-block">
+                      <span class="small text-info d-block">{t("pricing.table.yearly")}</span>
+                      <h3 class="card-title h4 text-neon mb-0 plan-yearly-usd"></h3>
+                      <p class="small text-light mb-0 plan-yearly-local"></p>
+                    </div>
                   </div>
                   <div class="card-footer bg-transparent border-0 pb-4">
                     <a

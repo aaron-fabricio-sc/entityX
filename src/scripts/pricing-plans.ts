@@ -1,129 +1,116 @@
 type PublicPlan = {
-  name: string;
-  description?: string;
-  max_clients: number | null;
-  price_monthly: string | number;
-  price_yearly: string | number;
-  currency: string;
+  id: number;
+  entity_type_code: string | null;
+  entity_type_name_es: string;
+  entity_type_name_en: string;
+  max_branches: number;
+  description_es?: string | null;
+  description_en?: string | null;
+  price_monthly_usd: number | string;
+  price_yearly_usd: number | string;
+  local_currency_code?: string | null;
+  local_units_per_usd?: number | string | null;
+  price_monthly_local?: number | string | null;
+  price_yearly_local?: number | string | null;
 };
 
 const API_URL = 'https://api.entityx.tech/api';
 
-const defaultPaidPlansEnglish: Record<string, { name: string; description: string; originalDescription: string }> = {
-  'Plan Básico': {
-    name: 'Basic Plan',
-    originalDescription: 'Ideal para negocios independientes o emprendimientos que recién comienzan y necesitan organizar su información de manera digital y eficiente.',
-    description: 'Ideal for independent businesses and new ventures that want to organize their information digitally and efficiently.',
-  },
-  'Plan Crecimiento': {
-    name: 'Growth Plan',
-    originalDescription: 'Perfecto para negocios en desarrollo que ya cuentan con una clientela estable y requieren herramientas ágiles para un mejor control diario.',
-    description: 'For growing businesses with an established customer base that need practical tools for day-to-day management.',
-  },
-  'Plan Profesional': {
-    name: 'Professional Plan',
-    originalDescription: 'Diseñado para negocios consolidados que necesitan gestionar un volumen considerable de clientes y optimizar todos sus procesos administrativos.',
-    description: 'For established businesses managing many customers and looking to streamline their administrative processes.',
-  },
-  'Plan Avanzado': {
-    name: 'Advanced Plan',
-    originalDescription: 'Para negocios con alta rotación de clientes que buscan el máximo rendimiento, control total sobre sus operaciones y atención fluida.',
-    description: 'For businesses with high customer turnover seeking strong performance, operational control, and smooth service.',
-  },
-  'Plan Corporativo': {
-    name: 'Corporate Plan',
-    originalDescription: 'Solución integral de máxima capacidad. La mejor opción para negocios con alto flujo de atención o que manejan operaciones a mayor escala.',
-    description: 'A high-capacity solution for businesses serving many customers or operating at a larger scale.',
-  },
-};
+function setText(element: Element | null, value: string) {
+  if (element) element.textContent = value;
+}
+
+function detectRegion(): string | null {
+  const localeRegion = navigator.language.match(/[-_]([A-Za-z]{2})(?:$|[-_])/)?.[1];
+  if (localeRegion) return localeRegion.toUpperCase();
+
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const zoneRegions: Record<string, string> = {
+    'America/La_Paz': 'BO',
+    'America/Lima': 'PE',
+    'America/Argentina/Buenos_Aires': 'AR',
+    'America/Sao_Paulo': 'BR',
+    'America/Santiago': 'CL',
+    'America/Bogota': 'CO',
+    'America/Mexico_City': 'MX',
+    'America/Asuncion': 'PY',
+    'America/Montevideo': 'UY',
+    'America/Guayaquil': 'EC',
+  };
+  return zoneRegions[zone] ?? null;
+}
+
+function formatMoney(amount: number | string, currency: string, lang: string) {
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return '—';
+  return new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'es-BO', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(value);
+}
 
 function whatsappLink(name: string, lang: string) {
   const message = lang === 'en'
-    ? `Hello! I'm interested in ${name}.`
-    : `Hola, estoy interesado en el ${name}.`;
+    ? `Hello! I'm interested in the ${name} plan.`
+    : `Hola, estoy interesado en el plan ${name}.`;
   return `https://wa.me/59170668135?text=${encodeURIComponent(message)}`;
-}
-
-function setText(element: Element | null, value: string) {
-  if (element) {
-    element.textContent = value;
-    element.classList.remove('skeleton-text');
-  }
 }
 
 function renderPlans(data: PublicPlan[]) {
   const grid = document.querySelector<HTMLElement>('[data-paid-plans]');
-  const trial = document.querySelector<HTMLElement>('[data-trial-offer]');
   if (!grid) return;
-
   const lang = grid.dataset.lang || 'es';
-  const isFree = (plan: PublicPlan) => Number(plan.price_monthly) === 0 && Number(plan.price_yearly) === 0;
-  const freePlan = data.find(isFree);
-  const paidPlans = data.filter(plan => !isFree(plan));
-
-  if (trial && freePlan) {
-    const name = trial.querySelector<HTMLElement>('[data-trial-name]');
-    const displayName = lang === 'en' && freePlan.name.trim() === 'Plan de prueba'
-      ? name?.dataset.defaultNameEn || freePlan.name
-      : freePlan.name;
-    setText(name, displayName);
-    const description = trial.querySelector<HTMLElement>('[data-trial-description]');
-    const defaultSpanishDescription = 'Plan gratuito para probar EntityX durante 30 días, con asesoría personalizada';
-    setText(description, lang === 'en' && freePlan.description?.trim() === defaultSpanishDescription
-      ? description?.dataset.defaultDescriptionEn || ''
-      : freePlan.description || '');
-    setText(
-      trial.querySelector('[data-trial-capacity]'),
-      freePlan.max_clients === null
-        ? (lang === 'en' ? 'Unlimited clients' : 'Clientes ilimitados')
-        : (lang === 'en' ? `Up to ${freePlan.max_clients} clients` : `Hasta ${freePlan.max_clients} clientes`),
-    );
-    const trialCta = trial.querySelector<HTMLAnchorElement>('[data-trial-cta]');
-    if (trialCta) trialCta.href = whatsappLink(displayName, lang);
-    trial.hidden = false;
-  }
-
   const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-plan-index]'));
   const template = cards[0];
-  while (template && cards.length < paidPlans.length) {
+  while (template && cards.length < data.length) {
     const card = template.cloneNode(true) as HTMLElement;
     grid.appendChild(card);
     cards.push(card);
   }
 
-  cards.forEach((container, index) => {
-    const plan = paidPlans[index];
+  cards.forEach((card, index) => {
+    const plan = data[index];
     if (!plan) {
-      container.hidden = true;
+      card.hidden = true;
       return;
     }
-    container.hidden = false;
-    container.dataset.planIndex = String(index);
-    const translation = lang === 'en' ? defaultPaidPlansEnglish[plan.name] : undefined;
-    const displayName = translation?.name || plan.name;
-    const displayDescription = translation && plan.description?.trim() === translation.originalDescription
-      ? translation.description
-      : plan.description || '';
-    setText(container.querySelector('.plan-name'), displayName);
-    setText(container.querySelector('.plan-description'), displayDescription);
-    setText(
-      container.querySelector('.plan-max-clients-text'),
-      plan.max_clients === null
-        ? (lang === 'en' ? 'Unlimited clients' : 'Clientes ilimitados')
-        : (lang === 'en' ? `Up to ${plan.max_clients} clients` : `Hasta ${plan.max_clients} clientes`),
-    );
-    setText(container.querySelector('.plan-clients'), plan.max_clients === null ? '∞' : String(plan.max_clients));
-    const formatPrice = (amount: string | number) => `${Number(amount).toLocaleString(lang === 'en' ? 'en-US' : 'es-BO')} ${plan.currency}`;
-    setText(container.querySelector('.plan-monthly'), formatPrice(plan.price_monthly));
-    setText(container.querySelector('.plan-yearly'), formatPrice(plan.price_yearly));
+    card.hidden = false;
+    const typeName = lang === 'en' ? plan.entity_type_name_en : plan.entity_type_name_es;
+    const branchText = lang === 'en'
+      ? `Up to ${plan.max_branches} branches`
+      : `Hasta ${plan.max_branches} sucursales`;
+    const planName = `${typeName} · ${branchText}`;
+    setText(card.querySelector('.plan-name'), typeName);
+    setText(card.querySelector('.plan-description'), (lang === 'en' ? plan.description_en : plan.description_es) || '');
+    setText(card.querySelector('.plan-max-branches-text'), branchText);
 
-    const featured = plan.max_clients === 250;
-    const badge = container.querySelector<HTMLElement>('.plan-badge');
+    const monthlyUsd = Number(plan.price_monthly_usd);
+    const yearlyUsd = Number(plan.price_yearly_usd);
+    setText(card.querySelector('.plan-monthly-usd'), formatMoney(monthlyUsd, 'USD', lang));
+    setText(card.querySelector('.plan-yearly-usd'), formatMoney(yearlyUsd, 'USD', lang));
+    const currency = plan.local_currency_code;
+    setText(
+      card.querySelector('.plan-monthly-local'),
+      currency && plan.price_monthly_local != null
+        ? `${formatMoney(plan.price_monthly_local, currency, lang)} ${lang === 'en' ? 'in local currency' : 'en moneda local'}`
+        : '',
+    );
+    setText(
+      card.querySelector('.plan-yearly-local'),
+      currency && plan.price_yearly_local != null
+        ? `${formatMoney(plan.price_yearly_local, currency, lang)} ${lang === 'en' ? 'in local currency' : 'en moneda local'}`
+        : '',
+    );
+
+    const featured = false;
+    const badge = card.querySelector<HTMLElement>('.plan-badge');
     if (badge) badge.hidden = !featured;
-    container.querySelector('.plan-card')?.classList.toggle('border-primary', featured);
-    const cta = container.querySelector<HTMLAnchorElement>('.plan-cta');
+    card.querySelector('.plan-card')?.classList.toggle('border-primary', featured);
+    const cta = card.querySelector<HTMLAnchorElement>('.plan-cta');
     if (cta) {
-      cta.href = whatsappLink(displayName, lang);
+      cta.href = whatsappLink(planName, lang);
       cta.classList.toggle('btn-primary', featured);
       cta.classList.toggle('btn-outline-primary', !featured);
     }
@@ -131,18 +118,19 @@ function renderPlans(data: PublicPlan[]) {
 }
 
 async function fetchPlans() {
-  document.querySelectorAll('.plan-name, .plan-description, .plan-max-clients-text, .plan-clients, .plan-monthly, .plan-yearly')
-    .forEach(element => {
-      if (element.textContent?.includes('...')) element.classList.add('skeleton-text');
-    });
+  const grid = document.querySelector<HTMLElement>('[data-paid-plans]');
+  if (!grid) return;
+  const region = detectRegion();
+  const params = new URLSearchParams();
+  if (region) params.set('region', region);
 
   try {
-    const response = await fetch(`${API_URL}/plans/public?currency=BOB`);
+    const response = await fetch(`${API_URL}/plans/public${params.size ? `?${params}` : ''}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data: unknown = await response.json();
     if (Array.isArray(data)) renderPlans(data as PublicPlan[]);
   } catch (error) {
-    console.error('Error fetching plans from API:', error);
+    console.error('Error fetching public plans:', error);
   }
 }
 

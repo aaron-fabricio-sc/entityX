@@ -19,12 +19,14 @@ const t = useTranslations(lang as 'es' | 'en');
 const loadingText = lang === 'en' ? 'Loading...' : 'Cargando...';
 
 let plans: any[] = [
-  { name: loadingText, clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-0" },
-  { name: loadingText, clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-1" },
-  { name: loadingText, clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-2" },
-  { name: loadingText, clients: "...", monthly: "...", yearly: "...", featured: true,  id: "plan-3" },
-  { name: loadingText, clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-4" },
-  { name: loadingText, clients: "...", monthly: "...", yearly: "...", featured: false, id: "plan-5" }
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-0" },
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-1" },
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-2" },
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-3" },
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-4" },
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-5" },
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-6" },
+  { name: loadingText, max_branches: "...", featured: false, id: "plan-7" }
 ];
 
 ---
@@ -61,14 +63,19 @@ let plans: any[] = [
                                      <span class="badge bg-primary mb-2 plan-badge" hidden>{t('pricing.badge.popular')}</span>
                                     <h4 class="text-neon plan-name">{plan.name || "..."}</h4>
                                     <p class="text-light small plan-description"></p>
-                                    <p class="text-light small">{t('pricing.clients_up_to')} <span class="plan-clients">{plan.clients}</span> {t('pricing.clients_label')}</p>
+                                    <p class="text-light small plan-max-branches-text"></p>
                                 </div>
                                 <div class="card-body">
-                                    <h2 class="card-title display-6 fw-bold text-white mb-0 plan-monthly">{plan.monthly}</h2>
-                                    <p class="text-secondary small mb-3">{t('pricing.table.monthly')}</p>
-                                    
-                                     <h3 class="card-title h4 text-success mb-0 plan-yearly">{plan.yearly}</h3>
-                                     <p class="text-secondary small">{t('pricing.table.yearly')}</p>
+                                    <div class="price-block mb-3">
+                                      <span class="small text-info d-block">{t('pricing.table.monthly')}</span>
+                                      <h2 class="card-title display-6 fw-bold text-white mb-0 plan-monthly-usd"></h2>
+                                      <p class="text-light small mb-0 plan-monthly-local"></p>
+                                    </div>
+                                    <div class="price-block">
+                                      <span class="small text-info d-block">{t('pricing.table.yearly')}</span>
+                                      <h3 class="card-title h4 text-neon mb-0 plan-yearly-usd"></h3>
+                                      <p class="text-light small mb-0 plan-yearly-local"></p>
+                                    </div>
                                 </div>
                                 <div class="card-footer bg-transparent border-0 pb-4">
                                      <a href="#" target="_blank" rel="noopener noreferrer" class={`btn w-100 plan-cta ${plan.featured ? 'btn-primary' : 'btn-outline-primary'}`}>

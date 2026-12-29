@@ -439,8 +439,8 @@ export const ui = {
     "pricing.trial.cta": "Probar EntityX durante 30 días",
     "pricing.trial.description_en": "Try EntityX free for 30 days with personalized guidance.",
     "pricing.note":
-      "El límite de cada plan cuenta solo a los clientes con un plan vigente. Puedes conservar tus registros anteriores; el costo depende de cuántos clientes están activos hoy.",
-    "pricing.subtitle": "Nuestros Planes (BOB)",
+      "Los precios base se muestran en USD. Si hay una tasa de cambio disponible para tu país, también verás el equivalente en moneda local.",
+    "pricing.subtitle": "Planes por tipo de entidad",
     "pricing.table.plan": "Plan",
     "pricing.table.capacity": "Clientes con plan vigente",
     "pricing.table.monthly": "Mensual",
@@ -914,8 +914,8 @@ export const ui = {
     "pricing.trial.cta": "Try EntityX for 30 days",
     "pricing.trial.description_en": "Try EntityX free for 30 days with personalized guidance.",
     "pricing.note":
-      "Each plan's limit counts only customers with a current plan. You can keep your earlier records; the price depends on how many customers are active today.",
-    "pricing.subtitle": "Our Plans (BOB)",
+      "Base prices are shown in USD. When an exchange rate is available for your country, the local currency equivalent is shown as well.",
+    "pricing.subtitle": "Plans by entity type",
     "pricing.table.plan": "Plan",
     "pricing.table.capacity": "Customers with a current plan",
     "pricing.table.monthly": "Monthly",
