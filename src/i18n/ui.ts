@@ -12,7 +12,6 @@ export const ui = {
     "nav.mission": "Misión",
     "nav.vision": "Visión",
     "nav.pricing": "Precios",
-    "nav.track": "Consultar paquete",
     "nav.login": "Iniciar Sesión",
     "nav.terms_conditions": "Términos y Condiciones",
     "nav.logo_alt": "Logo de EntityX, plataforma para negocios y empresas de cualquier tamaño",
@@ -199,8 +198,6 @@ export const ui = {
     "erp.memberships.desc": "Configura planes con precio, duración y condiciones de asistencia; registra pagos y valida vigencia y acceso por QR o documento.",
     "erp.reports.title": "Información para decidir",
     "erp.reports.desc": "Revisa cómo marcha tu negocio y toma decisiones con información clara.",
-    "erp.parcels.title": "Paquetería y entregas",
-    "erp.parcels.desc": "Registra quién dejó cada paquete, dónde está y cuándo se entregó. El cliente puede consultar su estado.",
 
     "inventory.badge": "Productos y compras",
     "inventory.title": "Controla productos, existencias y precios por sucursal",
@@ -493,7 +490,6 @@ export const ui = {
     "nav.mission": "Mission",
     "nav.vision": "Vision",
     "nav.pricing": "Pricing",
-    "nav.track": "Find a package",
     "nav.login": "Login",
     "nav.terms_conditions": "Terms and Conditions",
     "nav.logo_alt": "EntityX logo, a platform for businesses and companies of every size",
@@ -678,8 +674,6 @@ export const ui = {
     "erp.memberships.desc": "Set up plans with prices, duration, and attendance rules; record payments and check membership validity and access by QR or ID.",
     "erp.reports.title": "Information for decisions",
     "erp.reports.desc": "See how your business is doing and make decisions with clear information.",
-    "erp.parcels.title": "Parcel receiving and delivery",
-    "erp.parcels.desc": "Record who left each parcel, where it is, and when it was delivered. Customers can check its status.",
 
     "inventory.badge": "Products and purchases",
     "inventory.title": "Manage products, stock, and prices by branch",

@@ -93,17 +93,19 @@ function renderPlans(data: PublicPlan[]) {
     setText(card.querySelector('.plan-monthly-usd'), formatMoney(monthlyUsd, 'USD', lang));
     setText(card.querySelector('.plan-yearly-usd'), formatMoney(yearlyUsd, 'USD', lang));
     const currency = plan.local_currency_code;
+    const monthlyLocal = Boolean(currency && plan.price_monthly_local != null);
+    const yearlyLocal = Boolean(currency && plan.price_yearly_local != null);
+    const monthlyBlock = card.querySelector('.plan-monthly-usd')?.closest('.price-block');
+    const yearlyBlock = card.querySelector('.plan-yearly-usd')?.closest('.price-block');
+    monthlyBlock?.classList.toggle('has-local-price', monthlyLocal);
+    yearlyBlock?.classList.toggle('has-local-price', yearlyLocal);
     setText(
       card.querySelector('.plan-monthly-local'),
-      currency && plan.price_monthly_local != null
-        ? `${formatMoney(plan.price_monthly_local, currency, lang)} ${lang === 'en' ? 'in local currency' : 'en moneda local'}`
-        : '',
+      monthlyLocal ? formatMoney(plan.price_monthly_local!, currency!, lang) : '',
     );
     setText(
       card.querySelector('.plan-yearly-local'),
-      currency && plan.price_yearly_local != null
-        ? `${formatMoney(plan.price_yearly_local, currency, lang)} ${lang === 'en' ? 'in local currency' : 'en moneda local'}`
-        : '',
+      yearlyLocal ? formatMoney(plan.price_yearly_local!, currency!, lang) : '',
     );
 
     const featured = false;

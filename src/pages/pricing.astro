@@ -35,13 +35,6 @@ let plans: any[] = [
       <div class="container">
         <TrialOffer lang={lang} />
 
-        <div
-          class="alert alert-info bg-sidebar border-info text-info mx-auto mt-4"
-          style="max-width: 700px;"
-        >
-          <i class="bi bi-info-circle-fill me-2"></i>
-          {t("pricing.note")}
-        </div>
       </div>
     </section>
 
@@ -139,6 +132,25 @@ let plans: any[] = [
     box-shadow: 0 0 18px rgba(0, 220, 232, 0.2);
   }
   .pricing-plans-grid { align-items: stretch; }
+  .price-block.has-local-price .plan-monthly-usd,
+  .price-block.has-local-price .plan-yearly-usd {
+    color: rgba(220, 239, 242, 0.72) !important;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+  .price-block.has-local-price .plan-monthly-local {
+    color: #fff !important;
+    font-size: clamp(1.7rem, 5vw, 2.5rem) !important;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .price-block.has-local-price .plan-yearly-local {
+    color: var(--neon-cyan) !important;
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem) !important;
+    font-weight: 700;
+    line-height: 1.15;
+  }
   @media (max-width: 575.98px) {
     :global(.pricing-entity-tabs) { justify-content: flex-start; gap: 0.5rem; margin-bottom: 1.25rem; }
     :global(.pricing-entity-tab) { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
@@ -522,6 +534,44 @@ let plans: any[] = [
     animation: loading 1.5s infinite;
     border-radius: 4px;
     color: transparent !important;
+  }
+
+  .pricing-plans-grid { row-gap: 1rem !important; }
+  .plan-card .card-header { padding: 1rem 1rem 0.25rem !important; }
+  .plan-card .card-body { padding: 0.65rem 1rem; }
+  .plan-card .card-footer { padding: 0.1rem 1rem 0.9rem !important; }
+  .plan-card .plan-name { font-size: 1.15rem; line-height: 1.2; margin-bottom: 0.3rem !important; }
+  .plan-card .plan-description { font-size: 0.88rem !important; line-height: 1.35; margin-bottom: 0.55rem !important; }
+  .plan-card .plan-max-branches { font-size: 0.82rem !important; padding: 0.4rem 0.7rem !important; }
+  .plan-card .price-block { margin-bottom: 0.65rem !important; }
+  .plan-card .price-block > span { font-size: 0.75rem; }
+  .plan-card .plan-monthly-usd { font-size: 1.55rem; line-height: 1.15; }
+  .plan-card .plan-yearly-usd { font-size: 1.1rem; line-height: 1.2; }
+  .plan-card .plan-monthly-local { font-size: 0.82rem !important; }
+  .plan-card .plan-yearly-local { font-size: 0.8rem !important; }
+  .plan-card .price-block.has-local-price .plan-monthly-local { font-size: 2.1rem !important; }
+  .plan-card .price-block.has-local-price .plan-yearly-local { font-size: 1.4rem !important; }
+  .plan-card .plan-cta { font-size: 0.88rem; padding: 0.48rem 0.75rem; }
+
+  @media (min-width: 576px) and (max-width: 991.98px) {
+    .plan-card .card-header { padding: 0.85rem 0.8rem 0.2rem !important; }
+    .plan-card .card-body { padding: 0.5rem 0.8rem; }
+    .plan-card .card-footer { padding: 0.05rem 0.8rem 0.75rem !important; }
+    .plan-card .plan-name { font-size: 1.05rem; }
+    .plan-card .plan-description { font-size: 0.82rem !important; }
+    .plan-card .price-block.has-local-price .plan-monthly-local { font-size: 1.8rem !important; }
+    .plan-card .price-block.has-local-price .plan-yearly-local { font-size: 1.25rem !important; }
+  }
+
+  @media (max-width: 575.98px) {
+    .pricing-plans-grid { row-gap: 0.75rem !important; }
+    .plan-card .card-header { padding: 0.8rem 0.85rem 0.15rem !important; }
+    .plan-card .card-body { padding: 0.4rem 0.85rem; }
+    .plan-card .card-footer { padding: 0 0.85rem 0.75rem !important; }
+    .plan-card .plan-name { font-size: 1.05rem; }
+    .plan-card .plan-description { font-size: 0.84rem !important; line-height: 1.32; }
+    .plan-card .price-block.has-local-price .plan-monthly-local { font-size: 1.85rem !important; }
+    .plan-card .price-block.has-local-price .plan-yearly-local { font-size: 1.25rem !important; }
   }
 
   @keyframes loading {
