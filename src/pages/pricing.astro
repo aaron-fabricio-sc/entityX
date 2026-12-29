@@ -160,13 +160,12 @@ let plans: any[] = [
   }
   :global(.pricing-entity-tabs) {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
     margin: 0 auto 1.75rem;
     max-width: 100%;
-    overflow-x: auto;
     padding: 0.35rem 0.25rem 0.75rem;
-    scrollbar-width: thin;
   }
   :global(.pricing-entity-tab) {
     flex: 0 0 auto;
@@ -217,7 +216,7 @@ let plans: any[] = [
   }
   @media (max-width: 575.98px) {
     :global(.pricing-entity-tabs) {
-      justify-content: flex-start;
+      justify-content: center;
       gap: 0.5rem;
       margin-bottom: 1.25rem;
     }
