@@ -789,7 +789,7 @@ let plans: any[] = [
   }
   .plan-card .plan-features {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem 0.65rem;
     margin: 0;
     padding: 0;
@@ -806,7 +806,6 @@ let plans: any[] = [
   }
   @media (max-width: 575.98px) {
     .plan-card .plan-includes { margin-right: 0.85rem; margin-left: 0.85rem; }
-    .plan-card .plan-features { grid-template-columns: 1fr; }
   }
 
   .plan-card { position: relative; }
