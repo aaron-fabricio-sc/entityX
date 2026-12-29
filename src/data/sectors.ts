@@ -3,6 +3,8 @@ export const sectors = [
     slug: "comercio-distribucion",
     icon: "bi-shop",
     heroImage: "comercio-distribucion.webp",
+    heroImageTablet: "comercio-distribucion-tablet.webp",
+    heroImageMobile: "comercio-distribucion-mobile.webp",
     es: {
       seoTitle: "ERP para comercios y distribución | EntityX",
       seoDescription: "Organiza productos, ventas, compras, proveedores, existencias y precios por sucursal con EntityX.",
@@ -50,6 +52,8 @@ export const sectors = [
     slug: "empresas-servicios",
     icon: "bi-briefcase",
     heroImage: "empresas-servicios.webp",
+    heroImageTablet: "empresas-servicios-tablet.webp",
+    heroImageMobile: "empresas-servicios-mobile.webp",
     es: {
       seoTitle: "Software de gestión para empresas de servicios | EntityX",
       seoDescription: "Organiza clientes, servicios, ventas, equipo y procesos diarios de tu empresa con EntityX.",
@@ -97,6 +101,8 @@ export const sectors = [
     slug: "produccion-talleres",
     icon: "bi-tools",
     heroImage: "produccion-talleres.webp",
+    heroImageTablet: "produccion-talleres-tablet.webp",
+    heroImageMobile: "produccion-talleres-mobile.webp",
     es: {
       seoTitle: "Gestión de procesos para producción y talleres | EntityX",
       seoDescription: "Da seguimiento a trabajos, etapas, responsables, documentos y materiales en talleres y producción con EntityX.",
@@ -144,6 +150,8 @@ export const sectors = [
     slug: "salud-consultorios",
     icon: "bi-heart-pulse",
     heroImage: "salud-consultorios.webp",
+    heroImageTablet: "salud-consultorios-tablet.webp",
+    heroImageMobile: "salud-consultorios-mobile.webp",
     es: {
       seoTitle: "Gestión de pacientes para consultorios | EntityX",
       seoDescription: "Registra pacientes, historias médicas, exámenes físicos y reconsultas en EntityX.",
@@ -191,6 +199,8 @@ export const sectors = [
     slug: "educacion-academias",
     icon: "bi-book",
     heroImage: "educacion-academias.webp",
+    heroImageTablet: "educacion-academias-tablet.webp",
+    heroImageMobile: "educacion-academias-mobile.webp",
     es: {
       seoTitle: "Software de gestión para academias | EntityX",
       seoDescription: "Organiza clientes, planes, actividades, cobros y sucursales para academias con EntityX.",
@@ -238,6 +248,8 @@ export const sectors = [
     slug: "gimnasios-clubes",
     icon: "bi-trophy",
     heroImage: "gimnasios-clubes.webp",
+    heroImageTablet: "gimnasios-clubes-tablet.webp",
+    heroImageMobile: "gimnasios-clubes-mobile.webp",
     es: {
       seoTitle: "Software de gestión para gimnasios y clubes | EntityX",
       seoDescription: "Administra clientes, membresías, pagos, actividades y verificación de acceso con QR en EntityX.",
