@@ -6,6 +6,8 @@ type PublicPlan = {
   max_branches: number;
   description_es?: string | null;
   description_en?: string | null;
+  features_es?: string[] | null;
+  features_en?: string[] | null;
   price_monthly_usd: number | string;
   price_yearly_usd: number | string;
   local_currency_code?: string | null;
@@ -14,7 +16,11 @@ type PublicPlan = {
   price_yearly_local?: number | string | null;
 };
 
-const API_URL = 'https://api.entityx.tech/api';
+const API_URL = (import.meta.env.PUBLIC_API_URL || (
+  location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000/api'
+    : 'https://api.entityx.tech/api'
+)).replace(/\/$/, '');
 
 function setText(element: Element | null, value: string) {
   if (element) element.textContent = value;
@@ -86,6 +92,18 @@ function renderPlans(data: PublicPlan[]) {
     const planName = `${typeName} · ${branchText}`;
     setText(card.querySelector('.plan-name'), typeName);
     setText(card.querySelector('.plan-description'), (lang === 'en' ? plan.description_en : plan.description_es) || '');
+    const featureList = card.querySelector<HTMLUListElement>('.plan-features');
+    const includes = card.querySelector<HTMLElement>('.plan-includes');
+    if (featureList && includes) {
+      featureList.replaceChildren();
+      const features = lang === 'en' ? plan.features_en : plan.features_es;
+      (features ?? []).forEach((feature) => {
+        const item = document.createElement('li');
+        item.textContent = feature;
+        featureList.appendChild(item);
+      });
+      includes.hidden = !features?.length;
+    }
     setText(card.querySelector('.plan-max-branches-text'), branchText);
 
     const monthlyUsd = Number(plan.price_monthly_usd);

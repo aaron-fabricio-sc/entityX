@@ -472,6 +472,7 @@ export const ui = {
     "pricing.inc6.title": "Información clara sobre ventas, ingresos y crecimiento",
     "pricing.inc6.desc": "",
     "pricing.annual.title": "¿Por qué elegir el pago Anual?",
+    "pricing.includes": "Incluye",
     "pricing.annual.desc":
       "Te regalamos 2 meses de servicio. Asegura el control operativo de tu negocio por todo un año al mejor costo.",
     "pricing.flex.title": "Crece a tu ritmo",
@@ -944,6 +945,7 @@ export const ui = {
     "pricing.inc6.title": "Clear information about sales, income, and growth",
     "pricing.inc6.desc": "",
     "pricing.annual.title": "Why choose Annual payment?",
+    "pricing.includes": "Includes",
     "pricing.annual.desc":
       "We gift you 2 months of service. Keep your business information organized for a whole year at the best cost.",
     "pricing.flex.title": "Grow at your pace",
