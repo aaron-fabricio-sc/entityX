@@ -61,6 +61,7 @@ function whatsappLink(name: string, lang: string) {
 function renderPlans(data: PublicPlan[]) {
   const grid = document.querySelector<HTMLElement>('[data-paid-plans]');
   if (!grid) return;
+  const tabs = document.querySelector<HTMLElement>('[data-pricing-tabs]');
   const lang = grid.dataset.lang || 'es';
   const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-plan-index]'));
   const template = cards[0];
@@ -78,6 +79,7 @@ function renderPlans(data: PublicPlan[]) {
     }
     card.hidden = false;
     const typeName = lang === 'en' ? plan.entity_type_name_en : plan.entity_type_name_es;
+    card.dataset.entityTypeCode = plan.entity_type_code || 'other';
     const branchText = lang === 'en'
       ? `Up to ${plan.max_branches} branches`
       : `Hasta ${plan.max_branches} sucursales`;
@@ -115,6 +117,51 @@ function renderPlans(data: PublicPlan[]) {
       cta.classList.toggle('btn-outline-primary', !featured);
     }
   });
+
+  if (!tabs) return;
+  const entityTypes = Array.from(new Map(data.map((plan) => [
+    plan.entity_type_code || 'other',
+    lang === 'en' ? plan.entity_type_name_en : plan.entity_type_name_es,
+  ])).entries());
+  tabs.replaceChildren();
+
+  const selectType = (typeCode: string) => {
+    tabs.querySelectorAll<HTMLButtonElement>('.pricing-entity-tab').forEach((tab) => {
+      const isSelected = tab.dataset.entityTypeCode === typeCode;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+    });
+    cards.forEach((card) => {
+      card.hidden = card.dataset.entityTypeCode !== typeCode;
+    });
+  };
+
+  entityTypes.forEach(([typeCode, typeName], index) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'pricing-entity-tab';
+    tab.dataset.entityTypeCode = typeCode;
+    tab.id = `pricing-tab-${typeCode}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', 'pricing-plans-panel');
+    tab.setAttribute('aria-selected', String(index === 0));
+    tab.tabIndex = index === 0 ? 0 : -1;
+    tab.textContent = typeName;
+    tab.addEventListener('click', () => selectType(typeCode));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const nextIndex = (index + (event.key === 'ArrowRight' ? 1 : entityTypes.length - 1)) % entityTypes.length;
+      const nextTab = tabs.querySelectorAll<HTMLButtonElement>('.pricing-entity-tab')[nextIndex];
+      if (nextTab) {
+        selectType(entityTypes[nextIndex][0]);
+        nextTab.focus();
+      }
+    });
+    tabs.appendChild(tab);
+  });
+
+  if (entityTypes.length) selectType(entityTypes[0][0]);
 }
 
 async function fetchPlans() {

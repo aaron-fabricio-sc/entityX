@@ -48,12 +48,14 @@ let plans: any[] = [
     <!-- Pricing Table -->
     <section class="py-5 bg-dark-teal">
       <div class="container">
-        <h2 class="text-center text-neon mb-5 fw-bold">{t("pricing.subtitle")}</h2>
+        <h2 class="text-center text-neon mb-4 fw-bold">{t("pricing.subtitle")}</h2>
 
-        <div class="row g-4 justify-content-center" data-paid-plans data-lang={lang}>
+        <div class="pricing-entity-tabs" data-pricing-tabs role="tablist" aria-label={t("pricing.subtitle")}></div>
+
+        <div class="row g-4 justify-content-center pricing-plans-grid" id="pricing-plans-panel" role="tabpanel" data-paid-plans data-lang={lang}>
           {
             plans.map((plan, index) => (
-              <div class="col-md-6 col-lg-4" data-plan-index={index}>
+              <div class="col-sm-6 col-xl-5" data-plan-index={index}>
                 <div
                   class={`card h-100 card-neon-animated border-0 text-center feature-card plan-card ${plan.featured ? "border-primary" : ""}`}
                 >
@@ -109,6 +111,38 @@ let plans: any[] = [
 
 <style>
   .plan-badge[hidden], [data-plan-index][hidden] { display: none !important; }
+  .pricing-entity-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0 auto 1.75rem;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.35rem 0.25rem 0.75rem;
+    scrollbar-width: thin;
+  }
+  .pricing-entity-tab {
+    flex: 0 0 auto;
+    border: 1px solid rgba(0, 238, 255, 0.3);
+    border-radius: 999px;
+    background: rgba(6, 29, 35, 0.92);
+    color: #d7e7ea;
+    font-weight: 600;
+    padding: 0.7rem 1.15rem;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+  .pricing-entity-tab:hover { border-color: #00eeff; color: #00eeff; transform: translateY(-1px); }
+  .pricing-entity-tab[aria-selected="true"] {
+    color: #04171c;
+    background: #00dce8;
+    border-color: #00dce8;
+    box-shadow: 0 0 18px rgba(0, 220, 232, 0.2);
+  }
+  .pricing-plans-grid { align-items: stretch; }
+  @media (max-width: 575.98px) {
+    .pricing-entity-tabs { justify-content: flex-start; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .pricing-entity-tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+  }
   .responsive-title {
     font-size: 2.25rem;
     font-weight: 700;
