@@ -111,7 +111,7 @@ let plans: any[] = [
 
 <style>
   .plan-badge[hidden], [data-plan-index][hidden] { display: none !important; }
-  .pricing-entity-tabs {
+  :global(.pricing-entity-tabs) {
     display: flex;
     justify-content: center;
     gap: 0.75rem;
@@ -121,7 +121,7 @@ let plans: any[] = [
     padding: 0.35rem 0.25rem 0.75rem;
     scrollbar-width: thin;
   }
-  .pricing-entity-tab {
+  :global(.pricing-entity-tab) {
     flex: 0 0 auto;
     border: 1px solid rgba(0, 238, 255, 0.3);
     border-radius: 999px;
@@ -131,8 +131,8 @@ let plans: any[] = [
     padding: 0.7rem 1.15rem;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
   }
-  .pricing-entity-tab:hover { border-color: #00eeff; color: #00eeff; transform: translateY(-1px); }
-  .pricing-entity-tab[aria-selected="true"] {
+  :global(.pricing-entity-tab:hover) { border-color: #00eeff; color: #00eeff; transform: translateY(-1px); }
+  :global(.pricing-entity-tab[aria-selected="true"]) {
     color: #04171c;
     background: #00dce8;
     border-color: #00dce8;
@@ -140,8 +140,8 @@ let plans: any[] = [
   }
   .pricing-plans-grid { align-items: stretch; }
   @media (max-width: 575.98px) {
-    .pricing-entity-tabs { justify-content: flex-start; gap: 0.5rem; margin-bottom: 1.25rem; }
-    .pricing-entity-tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+    :global(.pricing-entity-tabs) { justify-content: flex-start; gap: 0.5rem; margin-bottom: 1.25rem; }
+    :global(.pricing-entity-tab) { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
   }
   .responsive-title {
     font-size: 2.25rem;
