@@ -41,29 +41,33 @@ const getLocalizedPath = (l: string) => {
             <a class="nav-link text-light fw-bold" href={getPathForLang(lang) + '/partners'}>{t('feat.partners.title')}</a>
         </li>
       </ul>
-      <div class="d-flex align-items-center gap-3">
-        <div class="dropdown" data-country-selector>
-            <button class="btn btn-outline-primary dropdown-toggle btn-sm country-selector__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label={lang === 'en' ? 'Choose pricing country' : 'Elegir país para los precios'}>
-              <span data-country-flag aria-hidden="true">🇧🇴</span>
-              <span data-country-name>Bolivia</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><button class="dropdown-item" type="button" data-country-option="BO"><span aria-hidden="true">🇧🇴</span> Bolivia</button></li>
-              <li><button class="dropdown-item" type="button" data-country-option="US"><span aria-hidden="true">🇺🇸</span> {lang === 'en' ? 'United States' : 'Estados Unidos'}</button></li>
-            </ul>
-        </div>
-        <div class="dropdown">
-            <button class="btn btn-outline-primary dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              {languages[lang]}
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              {Object.entries(languages).map(([l, label]) => (
-                <li><a class="dropdown-item" href={getLocalizedPath(l)}>{label}</a></li>
-              ))}
-            </ul>
-        </div>
+      <div class="d-flex align-items-center gap-3 navbar-collapse-actions d-lg-none">
         <a href="https://app.entityx.tech" class="btn btn-primary btn-sm">{t('nav.login')}</a>
       </div>
+    </div>
+    <div class="navbar-header-controls" aria-label={lang === 'en' ? 'Language and country' : 'Idioma y país'}>
+      <div class="dropdown" data-country-selector>
+        <button class="btn btn-outline-primary dropdown-toggle btn-sm country-selector__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label={lang === 'en' ? 'Choose pricing country' : 'Elegir país para los precios'}>
+          <span data-country-flag aria-hidden="true">🇧🇴</span>
+          <span data-country-name>Bolivia</span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><button class="dropdown-item" type="button" data-country-option="BO"><span aria-hidden="true">🇧🇴</span> Bolivia</button></li>
+          <li><button class="dropdown-item" type="button" data-country-option="US"><span aria-hidden="true">🇺🇸</span> {lang === 'en' ? 'United States' : 'Estados Unidos'}</button></li>
+        </ul>
+      </div>
+      <div class="dropdown language-selector">
+        <button class="btn btn-outline-primary dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label={lang === 'en' ? 'Choose language' : 'Elegir idioma'}>
+          <span class="language-selector__full">{languages[lang]}</span>
+          <span class="language-selector__short" aria-hidden="true">{lang.toUpperCase()}</span>
+        </button>
+        <ul class="dropdown-menu">
+          {Object.entries(languages).map(([l, label]) => (
+            <li><a class="dropdown-item" href={getLocalizedPath(l)}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <a href="https://app.entityx.tech" class="btn btn-primary btn-sm navbar-desktop-login d-none d-lg-inline-flex">{t('nav.login')}</a>
     </div>
   </div>
 </nav>
@@ -75,6 +79,15 @@ const getLocalizedPath = (l: string) => {
         background-color: rgba(2, 16, 20, 0.95) !important;
         border-bottom: 1px solid rgba(0, 243, 255, 0.1);
     }
+
+    .navbar-header-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-left: auto;
+    }
+
+    .language-selector__short { display: none; }
     
     .nav-link {
         border-bottom: 2px solid transparent; 
@@ -94,6 +107,39 @@ const getLocalizedPath = (l: string) => {
 
     [data-country-option] span {
         margin-right: 0.4rem;
+    }
+
+    @media (max-width: 991.98px) {
+        .navbar-brand { order: 1; }
+
+        .navbar-header-controls {
+            order: 2;
+            gap: 0.4rem;
+            margin-left: auto;
+            margin-right: 0.5rem;
+        }
+
+        .navbar-toggler { order: 3; }
+
+        .navbar-header-controls .btn {
+            padding: 0.3rem 0.45rem;
+        }
+
+        .country-selector__toggle {
+            gap: 0.15rem;
+        }
+
+        [data-country-name],
+        .language-selector__full {
+            display: none;
+        }
+
+        .language-selector__short { display: inline; }
+
+        .navbar-collapse {
+            order: 4;
+            flex-basis: 100%;
+        }
     }
 </style>
 
