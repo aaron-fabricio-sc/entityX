@@ -38,7 +38,7 @@ let plans: any[] = [
 >
     <Navbar />
     
-    <main class="pt-5 mt-5">
+    <main class="pt-3 mt-5">
         <!-- Hero Section -->
         <section class="py-5 bg-dark-teal text-light text-center">
             <div class="container">
@@ -48,20 +48,20 @@ let plans: any[] = [
         </section>
 
         <!-- Pricing Table -->
-        <section class="py-5 bg-body">
+        <section class="bg-dark-teal">
             <div class="container">
-                <h2 class="text-center mb-4">{t('pricing.subtitle')}</h2>
+                <h2 class="text-center text-neon mb-4 fw-bold">{t('pricing.subtitle')}</h2>
 
                 <div class="pricing-entity-tabs" data-pricing-tabs role="tablist" aria-label={t('pricing.subtitle')}></div>
                 
                 <div class="row g-4 justify-content-center pricing-plans-grid" id="pricing-plans-panel" role="tabpanel" data-paid-plans data-lang={lang}>
                     {plans.map((plan, index) => (
                         <div class="col-12 col-md-6 col-lg-4" data-plan-index={index}>
-                            <div class={`card h-100 bg-sidebar border-0 shadow-sm text-center feature-card plan-card ${plan.featured ? 'border-primary' : ''}`}>
+                            <div class={`card h-100 card-neon-animated border-0 text-center feature-card plan-card ${plan.featured ? 'border-primary' : ''}`}>
                                 <div class="card-header bg-transparent border-0 pt-4">
-                                    <span class="badge bg-primary mb-2 plan-badge" hidden>{t('pricing.badge.popular')}</span>
+                                    <span class="badge bg-success mb-2 plan-badge" hidden>{t('pricing.badge.popular')}</span>
                                     <h3 class="text-neon plan-name">{plan.name || "..."}</h3>
-                                    <p class="text-light small plan-description"></p>
+                                    <p class="text-light mb-3 plan-description"></p>
                                 </div>
                                 <div class="plan-branches-badge-wrap">
                                   <span class="badge plan-max-branches">
@@ -94,8 +94,6 @@ let plans: any[] = [
                         </div>
                     ))}
                 </div>
-
-                <!-- Cards for mobile (visible only on small screens if needed, or stick to responsive table) -->
             </div>
         </section>
 
@@ -107,35 +105,47 @@ let plans: any[] = [
 </Layout>
 
 <style>
-    .plan-badge[hidden], [data-plan-index][hidden] { display: none !important; }
-    :global(.pricing-entity-tabs) {
-        display: flex;
-        justify-content: center;
-        gap: 0.75rem;
-        margin: 0 auto 1.75rem;
-        max-width: 100%;
-        overflow-x: auto;
-        padding: 0.35rem 0.25rem 0.75rem;
-        scrollbar-width: thin;
-    }
-    :global(.pricing-entity-tab) {
-        flex: 0 0 auto;
-        border: 1px solid rgba(0, 238, 255, 0.3);
-        border-radius: 999px;
-        background: rgba(6, 29, 35, 0.92);
-        color: #d7e7ea;
-        font-weight: 600;
-        padding: 0.7rem 1.15rem;
-        transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
-    }
-    :global(.pricing-entity-tab:hover) { border-color: #00eeff; color: #00eeff; transform: translateY(-1px); }
-    :global(.pricing-entity-tab[aria-selected="true"]) {
-        color: #04171c;
-        background: #00dce8;
-        border-color: #00dce8;
-        box-shadow: 0 0 18px rgba(0, 220, 232, 0.2);
-    }
-    .pricing-plans-grid { align-items: stretch; }
+  .plan-badge[hidden],
+  [data-plan-index][hidden] {
+    display: none !important;
+  }
+  :global(.pricing-entity-tabs) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0 auto 1.75rem;
+    max-width: 100%;
+    padding: 0.35rem 0.25rem 0.75rem;
+  }
+  :global(.pricing-entity-tab) {
+    flex: 0 0 auto;
+    border: 1px solid rgba(0, 238, 255, 0.3);
+    border-radius: 999px;
+    background: rgba(6, 29, 35, 0.92);
+    color: #d7e7ea;
+    font-weight: 600;
+    padding: 0.7rem 1.15rem;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+  :global(.pricing-entity-tab:hover) {
+    border-color: #00eeff;
+    color: #00eeff;
+    transform: translateY(-1px);
+  }
+  :global(.pricing-entity-tab[aria-selected="true"]) {
+    color: #04171c;
+    background: #00dce8;
+    border-color: #00dce8;
+    box-shadow: 0 0 18px rgba(0, 220, 232, 0.2);
+  }
+  .pricing-plans-grid {
+    align-items: stretch;
+  }
   .price-block.has-local-price .plan-monthly-usd,
   .price-block.has-local-price .plan-yearly-usd {
     color: rgba(220, 239, 242, 0.72) !important;
@@ -155,604 +165,686 @@ let plans: any[] = [
     font-weight: 700;
     line-height: 1.15;
   }
-    @media (max-width: 575.98px) {
-        :global(.pricing-entity-tabs) { justify-content: flex-start; gap: 0.5rem; margin-bottom: 1.25rem; }
-        :global(.pricing-entity-tab) { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+  @media (max-width: 575.98px) {
+    :global(.pricing-entity-tabs) {
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
     }
+    :global(.pricing-entity-tab) {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.9rem;
+    }
+  }
+  .responsive-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .responsive-desc {
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  main h2 {
+    font-size: 2.35rem;
+    line-height: 1.18;
+  }
+  main h3 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+  main h4,
+  main h5 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  main p,
+  main .small {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .plan-card .card-header,
+  .plan-card .card-body,
+  .plan-card .card-footer {
+    margin: 0;
+  }
+  .plan-card h2,
+  .plan-card h3,
+  .plan-card h4,
+  .plan-card p,
+  .plan-card .badge {
+    margin: 0 !important;
+  }
+  .plan-card .mb-3 {
+    margin-bottom: 0.45rem !important;
+  }
+  .plan-card .plan-badge {
+    margin-bottom: 0.35rem !important;
+  }
+  .plan-card .plan-name {
+    margin-bottom: 0.35rem !important;
+  }
+  .plan-card .plan-monthly {
+    margin-bottom: 0 !important;
+  }
+  .plan-card .plan-yearly {
+    margin-bottom: 0 !important;
+  }
+  .plan-card .card-body .small {
+    margin-bottom: 0.4rem !important;
+  }
+  .plan-card .card-footer {
+    padding-top: 0 !important;
+  }
+
+  @media (min-width: 768px) {
     .responsive-title {
-        font-size: 2.25rem;
-        font-weight: 700;
-        line-height: 1.15;
+      font-size: 3.25rem;
+      font-weight: 700;
     }
     .responsive-desc {
-        font-size: 1.05rem;
-        line-height: 1.5;
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .responsive-title {
+      font-size: 3.75rem;
+    }
+    .responsive-desc {
+      font-size: 1.35rem;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    main > section.py-5 {
+      padding-top: 2.5rem !important;
+      padding-bottom: 2.5rem !important;
+    }
+    .container {
+      max-width: 960px;
+    }
+    .row.g-4 {
+      --bs-gutter-x: 1rem;
+      --bs-gutter-y: 1rem;
+    }
+    .row.g-5 {
+      --bs-gutter-x: 1.25rem;
+      --bs-gutter-y: 1.25rem;
+    }
+    .responsive-title {
+      font-size: 2.8rem;
+      line-height: 1.15;
+      margin-bottom: 1.15rem !important;
+    }
+    .responsive-desc {
+      font-size: 1.15rem;
+      margin-bottom: 1.15rem !important;
+    }
+    h2.mb-5,
+    .text-gradient.mb-5 {
+      margin-bottom: 2rem !important;
     }
     main h2 {
-        font-size: 2.35rem;
-        line-height: 1.18;
+      font-size: 2rem;
     }
     main h3 {
-        font-size: 1.35rem;
-        line-height: 1.25;
+      font-size: 1.2rem;
     }
     main h4,
     main h5 {
-        font-size: 1.05rem;
-        line-height: 1.3;
+      font-size: 0.98rem;
     }
     main p,
     main .small {
-        font-size: 0.95rem;
-        line-height: 1.45;
+      font-size: 0.88rem;
     }
-
-    .plan-card .card-header,
-    .plan-card .card-body,
-    .plan-card .card-footer {
-        margin: 0;
+    .plan-card {
+      min-height: 0;
     }
-    .plan-card h2,
-    .plan-card h3,
-    .plan-card h4,
-    .plan-card p,
-    .plan-card .badge {
-        margin: 0 !important;
+    .plan-card.card {
+      border-radius: 0.85rem;
     }
-    .plan-card .mb-3 {
-        margin-bottom: 0.45rem !important;
-    }
-    .plan-card .plan-badge {
-        margin-bottom: 0.35rem !important;
-    }
-    .plan-card .plan-name {
-        margin-bottom: 0.35rem !important;
-    }
-    .plan-card .plan-monthly {
-        margin-bottom: 0 !important;
-    }
-    .plan-card .plan-yearly {
-        margin-bottom: 0 !important;
-    }
-    .plan-card .card-body .small {
-        margin-bottom: 0.4rem !important;
-    }
-    .plan-card .card-footer {
-        padding-top: 0 !important;
-    }
-    
-    @media (min-width: 768px) {
-        .responsive-title {
-            font-size: 3.25rem;
-            font-weight: 700;
-        }
-        .responsive-desc {
-            font-size: 1.25rem;
-        }
-    }
-
-    @media (min-width: 1200px) {
-        .responsive-title {
-            font-size: 3.75rem;
-        }
-        .responsive-desc {
-            font-size: 1.35rem;
-        }
-    }
-
-    @media (max-width: 1199.98px) {
-        main > section.py-5 {
-            padding-top: 2.5rem !important;
-            padding-bottom: 2.5rem !important;
-        }
-        .container {
-            max-width: 960px;
-        }
-        .row.g-4 {
-            --bs-gutter-x: 1rem;
-            --bs-gutter-y: 1rem;
-        }
-        .row.g-5 {
-            --bs-gutter-x: 1.25rem;
-            --bs-gutter-y: 1.25rem;
-        }
-        .responsive-title {
-            font-size: 2.8rem;
-            line-height: 1.15;
-            margin-bottom: 1.15rem !important;
-        }
-        .responsive-desc {
-            font-size: 1.1rem;
-            margin-bottom: 1.15rem !important;
-        }
-        h2.mb-5,
-        .text-gradient.mb-5 {
-            margin-bottom: 2rem !important;
-        }
-        main h2 {
-            font-size: 2rem;
-        }
-        main h3 {
-            font-size: 1.2rem;
-        }
-        main h4,
-        main h5 {
-            font-size: 0.98rem;
-        }
-        main p,
-        main .small {
-            font-size: 0.88rem;
-        }
-        .plan-card {
-            min-height: 0;
-        }
-        .plan-card.card {
-            border-radius: 0.85rem;
-        }
-        .plan-card .card-header {
-            padding: 0.9rem 0.85rem 0.25rem !important;
-        }
-        .plan-card .card-body {
-            padding: 0.55rem 0.85rem;
-        }
-        .plan-card .card-footer {
-            padding: 0.1rem 0.85rem 0.9rem !important;
-        }
-        .plan-card .card-header p {
-            font-size: 0.88rem !important;
-            line-height: 1.3;
-            margin-bottom: 0.5rem !important;
-        }
-        .plan-badge {
-            font-size: 0.72rem;
-            padding: 0.32rem 0.5rem;
-        }
-        .plan-name {
-            font-size: 1rem;
-            margin-bottom: 0.45rem;
-        }
-        .plan-monthly {
-            font-size: 1.65rem;
-        }
-        .plan-yearly {
-            font-size: 1.05rem;
-        }
-        .plan-card .text-secondary.small {
-            font-size: 0.78rem;
-            margin-bottom: 0.5rem !important;
-        }
-        .plan-cta {
-            font-size: 0.88rem;
-            padding-top: 0.45rem;
-            padding-bottom: 0.45rem;
-        }
-        .p-5.bg-sidebar {
-            padding: 2rem !important;
-        }
-        .row .p-4 {
-            padding: 1.35rem !important;
-        }
-        .p-5.bg-sidebar h3 {
-            font-size: 1.35rem;
-        }
-    }
-
-    @media (max-width: 991.98px) {
-        main {
-            margin-top: 3.5rem !important;
-        }
-        .container {
-            max-width: 720px;
-        }
-        .row.g-4,
-        .row.g-5 {
-            --bs-gutter-x: 0.9rem;
-            --bs-gutter-y: 0.9rem;
-        }
-        .responsive-title {
-            font-size: 2.35rem;
-            margin-bottom: 0.9rem !important;
-        }
-        .responsive-desc {
-            font-size: 1rem;
-            margin-bottom: 0.9rem !important;
-        }
-        h2.mb-5,
-        .text-gradient.mb-5 {
-            margin-bottom: 1.5rem !important;
-        }
-        main h2 {
-            font-size: 1.75rem;
-            line-height: 1.2;
-        }
-        main h3 {
-            font-size: 1.08rem;
-        }
-        main h4,
-        main h5 {
-            font-size: 0.92rem;
-        }
-        main p,
-        main .small {
-            font-size: 0.82rem;
-            line-height: 1.4;
-        }
-        .alert {
-            font-size: 0.92rem;
-            padding: 0.85rem 1rem;
-            margin-bottom: 0 !important;
-        }
-        .plan-card .card-header {
-            padding: 0.8rem 0.75rem 0.2rem !important;
-        }
-        .plan-card .card-body {
-            padding: 0.45rem 0.75rem;
-        }
-        .plan-card .card-footer {
-            padding: 0.05rem 0.75rem 0.8rem !important;
-        }
-        .plan-card p {
-            margin-bottom: 0.4rem !important;
-        }
-        .plan-name {
-            font-size: 0.95rem;
-        }
-        .plan-monthly {
-            font-size: 1.45rem;
-        }
-        .plan-yearly {
-            font-size: 1rem;
-        }
-        .row .p-4 {
-            padding: 1.1rem !important;
-        }
-        h5 {
-            font-size: 1rem;
-            line-height: 1.35;
-        }
-        .pricing-include-card h5 {
-            font-size: 0.92rem;
-            line-height: 1.3;
-        }
-        .p-5.bg-sidebar {
-            padding: 1.5rem !important;
-        }
-        .p-5.bg-sidebar h3 {
-            font-size: 1.18rem;
-            margin-bottom: 1rem !important;
-        }
-    }
-
-    @media (max-width: 575.98px) {
-        main > section.py-5 {
-            padding-top: 1.55rem !important;
-            padding-bottom: 1.55rem !important;
-        }
-        .container {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-        .row.g-4,
-        .row.g-5 {
-            --bs-gutter-y: 0.75rem;
-        }
-        .responsive-title {
-            font-size: 1.8rem;
-        }
-        .responsive-desc {
-            font-size: 0.92rem;
-        }
-        h2 {
-            font-size: 1.45rem;
-            margin-bottom: 1.15rem !important;
-        }
-        main h3 {
-            font-size: 1rem;
-        }
-        main h4,
-        main h5 {
-            font-size: 0.86rem;
-            line-height: 1.25;
-        }
-        main p,
-        main .small {
-            font-size: 0.78rem;
-            line-height: 1.35;
-        }
-        .plan-card .card-header {
-            padding: 0.7rem 0.65rem 0.15rem !important;
-        }
-        .plan-card .card-body {
-            padding: 0.35rem 0.65rem;
-        }
-        .plan-card .card-footer {
-            padding: 0 0.65rem 0.7rem !important;
-        }
-        .plan-card p {
-            margin-bottom: 0.45rem !important;
-        }
-        .plan-name {
-            font-size: 0.95rem;
-            margin-bottom: 0.35rem;
-        }
-        .plan-monthly {
-            font-size: 1.35rem;
-        }
-        .plan-yearly {
-            font-size: 0.95rem;
-        }
-        .plan-cta {
-            padding-top: 0.55rem;
-            padding-bottom: 0.55rem;
-            font-size: 0.86rem;
-        }
-        .plan-card .card-header p {
-            font-size: 0.8rem !important;
-        }
-        .plan-card .text-secondary.small {
-            font-size: 0.72rem;
-        }
-        .row .p-4 {
-            padding: 0.9rem !important;
-        }
-        .pricing-include-card h5 {
-            font-size: 0.84rem;
-            line-height: 1.25;
-        }
-        .pricing-include-card i {
-            font-size: 1.35rem !important;
-            margin-right: 0.65rem !important;
-        }
-        .p-5.bg-sidebar {
-            padding: 1rem !important;
-        }
-        .p-5.bg-sidebar h3 {
-            font-size: 1.05rem;
-            margin-bottom: 0.65rem !important;
-        }
-        .p-5.bg-sidebar p {
-            font-size: 0.88rem;
-            line-height: 1.45;
-        }
-    }
-
-    .hover-scale {
-        transition: transform 0.3s ease;
-    }
-    .hover-scale:hover {
-        transform: translateY(-5px);
-        border-color: var(--neon-cyan) !important;
-    }
-
-    /* Skeleton loading animation */
-    .skeleton-text {
-        display: inline-block;
-        min-height: 1em;
-        min-width: 50%;
-        background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
-        background-size: 200% 100%;
-        animation: loading 1.5s infinite;
-        border-radius: 4px;
-        color: transparent !important;
-    }
-
-    .pricing-plans-grid { row-gap: 1rem !important; }
-    .plan-card .card-header { padding: 1rem 1rem 0.25rem !important; }
-    .plan-card .card-body { padding: 0.65rem 1rem; }
-    .plan-card .card-footer { padding: 0.1rem 1rem 0.9rem !important; }
-    .plan-card .plan-name { font-size: 1.15rem; line-height: 1.2; margin-bottom: 0.3rem !important; }
-    .plan-card .plan-description { font-size: 0.88rem !important; line-height: 1.35; margin-bottom: 0.55rem !important; }
-    .plan-card .plan-max-branches-text { font-size: 0.82rem !important; }
-    .plan-card .price-block { margin-bottom: 0.65rem !important; }
-    .plan-card .price-block > span { font-size: 0.75rem; }
-    .plan-card .plan-monthly-usd { font-size: 1.55rem; line-height: 1.15; }
-    .plan-card .plan-yearly-usd { font-size: 1.1rem; line-height: 1.2; }
-    .plan-card .plan-monthly-local { font-size: 0.82rem !important; }
-    .plan-card .plan-yearly-local { font-size: 0.8rem !important; }
-    .plan-card .price-block.has-local-price .plan-monthly-local { font-size: 2.1rem !important; }
-    .plan-card .price-block.has-local-price .plan-yearly-local { font-size: 1.4rem !important; }
-    .plan-card .plan-cta { font-size: 0.88rem; padding: 0.48rem 0.75rem; }
-
-    @media (min-width: 576px) and (max-width: 991.98px) {
-        .plan-card .card-header { padding: 0.85rem 0.8rem 0.2rem !important; }
-        .plan-card .card-body { padding: 0.5rem 0.8rem; }
-        .plan-card .card-footer { padding: 0.05rem 0.8rem 0.75rem !important; }
-        .plan-card .plan-name { font-size: 1.05rem; }
-        .plan-card .plan-description { font-size: 0.82rem !important; }
-        .plan-card .price-block.has-local-price .plan-monthly-local { font-size: 1.8rem !important; }
-        .plan-card .price-block.has-local-price .plan-yearly-local { font-size: 1.25rem !important; }
-    }
-
-    @media (max-width: 575.98px) {
-        .pricing-plans-grid { row-gap: 0.75rem !important; }
-        .plan-card .card-header { padding: 0.8rem 0.85rem 0.15rem !important; }
-        .plan-card .card-body { padding: 0.4rem 0.85rem; }
-        .plan-card .card-footer { padding: 0 0.85rem 0.75rem !important; }
-        .plan-card .plan-name { font-size: 1.05rem; }
-        .plan-card .plan-description { font-size: 0.84rem !important; line-height: 1.32; }
-        .plan-card .price-block.has-local-price .plan-monthly-local { font-size: 1.85rem !important; }
-        .plan-card .price-block.has-local-price .plan-yearly-local { font-size: 1.25rem !important; }
-    }
-
-    @keyframes loading {
-        0% {
-            background-position: 200% 0;
-        }
-        100% {
-            background-position: -200% 0;
-        }
-    }
-
-    .plan-card .plan-prices-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch;
-        gap: 0.6rem;
-        padding: 0 !important;
-    }
-
-    .plan-card .plan-prices-grid .price-block {
-        min-width: 0;
-        margin: 0 !important;
-        padding: 0.15rem 0.35rem;
-    }
-
-    .plan-card .plan-prices-grid .price-block + .price-block {
-        border-left: 1px solid rgba(112, 164, 174, 0.25);
-    }
-
-    .plan-card .plan-monthly-usd,
-    .plan-card .plan-yearly-usd,
-    .plan-card .price-block.has-local-price .plan-monthly-usd,
-    .plan-card .price-block.has-local-price .plan-yearly-usd {
-        color: #58d68d !important;
-    }
-
-    .pricing-plans-grid {
-        --bs-gutter-x: 0.9rem;
-        --bs-gutter-y: 0.9rem;
-    }
-
     .plan-card .card-header {
-        padding: 1.25rem 0.9rem 0.3rem !important;
+      padding: 0.9rem 0.85rem 0.25rem !important;
     }
-
-    .plan-card .plan-description {
-        font-size: 0.92rem !important;
-        line-height: 1.35;
-        margin-bottom: 0.45rem !important;
+    .plan-card .card-body {
+      padding: 0.55rem 0.85rem;
     }
-
-    .plan-card .plan-prices-grid .price-block > span {
-        margin-bottom: 0.25rem;
-        font-size: 0.9rem !important;
-        font-weight: 600;
-    }
-    .plan-card .plan-includes {
-      margin: 0.2rem 1rem 0.55rem;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid rgba(0, 255, 200, 0.18);
-      border-radius: 0.65rem;
-      background: rgba(2, 16, 20, 0.32);
-      text-align: left;
-    }
-    .plan-card .plan-includes[hidden] { display: none; }
-    .plan-card .plan-includes-title {
-      margin: 0 0 0.3rem;
-      color: #00ffc8;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .plan-card .plan-features {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.2rem 0.65rem;
-      margin: 0;
-      padding: 0;
-      color: #e8f4f5;
-      font-size: 0.78rem;
-      line-height: 1.3;
-      list-style: none;
-    }
-    .plan-card .plan-features li::before {
-      content: '✓';
-      margin-right: 0.35rem;
-      color: #58d68d;
-      font-weight: 700;
-    }
-    @media (max-width: 575.98px) {
-      .plan-card .plan-includes { margin-right: 0.85rem; margin-left: 0.85rem; }
-      .plan-card .plan-features { grid-template-columns: 1fr; }
-    }
-
-    .plan-card { position: relative; }
-    .plan-card .plan-branches-badge-wrap {
-        position: absolute;
-        z-index: 2;
-        top: -0.8rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: max-content;
-        max-width: calc(100% - 1rem);
-    }
-    .plan-card .plan-max-branches {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        max-width: 100%;
-        padding: 0.4rem 0.7rem;
-        overflow: hidden;
-        border: 1px solid #38d68a;
-        border-radius: 999px;
-        color: #b7ffd5;
-        background: #07352b;
-        font-size: 0.82rem;
-        font-weight: 700;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        animation: branchBadgePulse 3s ease-in-out infinite;
-    }
-    .plan-card .plan-max-branches i { color: #5be99f; }
-    @keyframes branchBadgePulse {
-        0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(56, 214, 138, 0); }
-        50% { transform: scale(1.045); box-shadow: 0 0 16px rgba(56, 214, 138, 0.28); }
-    }
-
     .plan-card .card-footer {
-        padding: 0.45rem 0.9rem 0.85rem !important;
+      padding: 0.1rem 0.85rem 0.9rem !important;
     }
-
-    @media (max-width: 575.98px) {
-        .plan-card .plan-prices-grid { gap: 0.25rem; }
-        .plan-card .plan-prices-grid .price-block { padding: 0.1rem 0.2rem; }
-        .plan-card .plan-prices-grid .price-block > span { font-size: 0.82rem !important; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .plan-card .plan-max-branches { animation: none; }
-    }
-
-    .plan-card .plan-prices-grid .price-block > span {
-      margin-bottom: 0.25rem;
-      color: #52dff1 !important;
-      font-size: 1rem !important;
-      font-weight: 700;
-    }
-    .plan-card .price-block .plan-local-price:empty { display: none; }
-    .plan-card .price-block.has-local-price .plan-monthly-local,
-    .plan-card .price-block.has-local-price .plan-yearly-local {
-      margin: 0;
-      color: #fff !important;
-      font-size: clamp(1.65rem, 3vw, 2rem) !important;
-      font-weight: 700;
-      line-height: 1.15;
-      animation: planLocalPricePulse 3.4s ease-in-out infinite;
-    }
-    .plan-card .price-block.has-local-price .plan-monthly-usd,
-    .plan-card .price-block.has-local-price .plan-yearly-usd {
-      margin-top: 0.22rem;
-      color: #58d68d !important;
+    .plan-card .card-header p {
       font-size: 0.88rem !important;
-      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.5rem !important;
+    }
+    .plan-badge {
+      font-size: 0.72rem;
+      padding: 0.32rem 0.5rem;
+    }
+    .plan-name {
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+    .plan-monthly {
+      font-size: 1.65rem;
+    }
+    .plan-yearly {
+      font-size: 1.05rem;
+    }
+    .plan-card .text-secondary.small {
+      font-size: 0.78rem;
+      margin-bottom: 0.5rem !important;
+    }
+    .plan-cta {
+      font-size: 0.88rem;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+    }
+    .card.p-5 {
+      padding: 2rem !important;
+    }
+    .card.p-4 {
+      padding: 1.35rem !important;
+    }
+    .card h3 {
+      font-size: 1.35rem;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    main {
+      margin-top: 3.5rem !important;
+    }
+    .container {
+      max-width: 720px;
+    }
+    .row.g-4,
+    .row.g-5 {
+      --bs-gutter-x: 0.9rem;
+      --bs-gutter-y: 0.9rem;
+    }
+    .responsive-title {
+      font-size: 2.35rem;
+      margin-bottom: 0.9rem !important;
+    }
+    .responsive-desc {
+      font-size: 1rem;
+      margin-bottom: 0.9rem !important;
+    }
+    h2.mb-5,
+    .text-gradient.mb-5 {
+      margin-bottom: 1.5rem !important;
+    }
+    main h2 {
+      font-size: 1.75rem;
       line-height: 1.2;
     }
-    .plan-card .price-block:not(.has-local-price) .plan-monthly-usd,
-    .plan-card .price-block:not(.has-local-price) .plan-yearly-usd {
-      margin: 0;
-      color: #58d68d !important;
-      font-size: 1.75rem;
-      font-weight: 700;
+    main h3 {
+      font-size: 1.08rem;
     }
-    @keyframes planLocalPricePulse {
-      0%, 100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
-      50% { text-shadow: 0 0 14px rgba(255, 255, 255, 0.22); transform: scale(1.025); }
+    main h4,
+    main h5 {
+      font-size: 0.92rem;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .plan-card .price-block.has-local-price .plan-monthly-local,
-      .plan-card .price-block.has-local-price .plan-yearly-local { animation: none; }
+    main p,
+    main .small {
+      font-size: 0.82rem;
+      line-height: 1.4;
     }
+    .alert {
+      font-size: 0.92rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0 !important;
+    }
+    .plan-card .card-header {
+      padding: 0.8rem 0.75rem 0.2rem !important;
+    }
+    .plan-card .card-body {
+      padding: 0.45rem 0.75rem;
+    }
+    .plan-card .card-footer {
+      padding: 0.05rem 0.75rem 0.8rem !important;
+    }
+    .plan-card p {
+      margin-bottom: 0.4rem !important;
+    }
+    .plan-max-clients {
+      font-size: 0.78rem !important;
+      padding: 0.32rem 0.55rem !important;
+    }
+    .plan-name {
+      font-size: 0.95rem;
+    }
+    .plan-monthly {
+      font-size: 1.45rem;
+    }
+    .plan-yearly {
+      font-size: 1rem;
+    }
+    .card h5 {
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .pricing-include-card h5 {
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+    .card.p-4 {
+      padding: 1.1rem !important;
+    }
+    .card.p-5 {
+      padding: 1.5rem !important;
+    }
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 1rem !important;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    main > section.py-5 {
+      padding-top: 1.55rem !important;
+      padding-bottom: 1.55rem !important;
+    }
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .row.g-4,
+    .row.g-5 {
+      --bs-gutter-y: 0.75rem;
+    }
+    .responsive-title {
+      font-size: 1.8rem;
+    }
+    .responsive-desc {
+      font-size: 0.92rem;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 1.15rem !important;
+    }
+    main h3 {
+      font-size: 1rem;
+    }
+    main h4,
+    main h5 {
+      font-size: 0.86rem;
+      line-height: 1.25;
+    }
+    main p,
+    main .small {
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+    .plan-card .card-header {
+      padding: 0.7rem 0.65rem 0.15rem !important;
+    }
+    .plan-card .card-body {
+      padding: 0.35rem 0.65rem;
+    }
+    .plan-card .card-footer {
+      padding: 0 0.65rem 0.7rem !important;
+    }
+    .plan-card p {
+      margin-bottom: 0.45rem !important;
+    }
+    .plan-name {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+    .plan-monthly {
+      font-size: 1.35rem;
+    }
+    .plan-yearly {
+      font-size: 0.95rem;
+    }
+    .plan-cta {
+      padding-top: 0.55rem;
+      padding-bottom: 0.55rem;
+      font-size: 0.86rem;
+    }
+    .plan-card .card-header p {
+      font-size: 0.8rem !important;
+    }
+    .plan-card .text-secondary.small {
+      font-size: 0.72rem;
+    }
+    .card.p-4 {
+      padding: 0.9rem !important;
+    }
+    .pricing-include-card h5 {
+      font-size: 0.84rem;
+      line-height: 1.25;
+    }
+    .pricing-include-card i {
+      font-size: 1.35rem !important;
+      margin-right: 0.65rem !important;
+    }
+    .card.p-5 {
+      padding: 1rem !important;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem !important;
+    }
+    .card p {
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+  }
+
+  .hover-scale {
+    transition: transform 0.3s ease;
+  }
+  .hover-scale:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-cyan) !important;
+  }
+
+  /* Skeleton loading animation */
+  .skeleton-text {
+    display: inline-block;
+    min-height: 1em;
+    min-width: 50%;
+    background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 4px;
+    color: transparent !important;
+  }
+
+  .pricing-plans-grid {
+    row-gap: 1rem !important;
+  }
+  .plan-card .card-header {
+    padding: 1rem 1rem 0.25rem !important;
+  }
+  .plan-card .card-body {
+    padding: 0.65rem 1rem;
+  }
+  .plan-card .card-footer {
+    padding: 0.1rem 1rem 0.9rem !important;
+  }
+  .plan-card .plan-name {
+    font-size: 1.15rem;
+    line-height: 1.2;
+    margin-bottom: 0.3rem !important;
+  }
+  .plan-card .plan-description {
+    font-size: 0.88rem !important;
+    line-height: 1.35;
+    margin-bottom: 0.55rem !important;
+  }
+  .plan-card .plan-max-branches {
+    font-size: 0.82rem !important;
+    padding: 0.4rem 0.7rem !important;
+  }
+  .plan-card .price-block {
+    margin-bottom: 0.65rem !important;
+  }
+  .plan-card .price-block > span {
+    font-size: 0.75rem;
+  }
+  .plan-card .plan-monthly-usd {
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+  .plan-card .plan-yearly-usd {
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+  .plan-card .plan-monthly-local {
+    font-size: 0.82rem !important;
+  }
+  .plan-card .plan-yearly-local {
+    font-size: 0.8rem !important;
+  }
+  .plan-card .price-block.has-local-price .plan-monthly-local {
+    font-size: 2.1rem !important;
+  }
+  .plan-card .price-block.has-local-price .plan-yearly-local {
+    font-size: 1.4rem !important;
+  }
+  .plan-card .plan-cta {
+    font-size: 0.88rem;
+    padding: 0.48rem 0.75rem;
+  }
+
+  @media (min-width: 576px) and (max-width: 991.98px) {
+    .plan-card .card-header {
+      padding: 0.85rem 0.8rem 0.2rem !important;
+    }
+    .plan-card .card-body {
+      padding: 0.5rem 0.8rem;
+    }
+    .plan-card .card-footer {
+      padding: 0.05rem 0.8rem 0.75rem !important;
+    }
+    .plan-card .plan-name {
+      font-size: 1.05rem;
+    }
+    .plan-card .plan-description {
+      font-size: 0.82rem !important;
+    }
+    .plan-card .price-block.has-local-price .plan-monthly-local {
+      font-size: 1.8rem !important;
+    }
+    .plan-card .price-block.has-local-price .plan-yearly-local {
+      font-size: 1.25rem !important;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .pricing-plans-grid {
+      row-gap: 0.75rem !important;
+    }
+    .plan-card .card-header {
+      padding: 0.8rem 0.85rem 0.15rem !important;
+    }
+    .plan-card .card-body {
+      padding: 0.4rem 0.85rem;
+    }
+    .plan-card .card-footer {
+      padding: 0 0.85rem 0.75rem !important;
+    }
+    .plan-card .plan-name {
+      font-size: 1.05rem;
+    }
+    .plan-card .plan-description {
+      font-size: 0.84rem !important;
+      line-height: 1.32;
+    }
+    .plan-card .price-block.has-local-price .plan-monthly-local {
+      font-size: 1.85rem !important;
+    }
+    .plan-card .price-block.has-local-price .plan-yearly-local {
+      font-size: 1.25rem !important;
+    }
+  }
+
+  @keyframes loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .plan-card .plan-prices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0 !important;
+  }
+
+  .plan-card .plan-prices-grid .price-block {
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .plan-card .plan-prices-grid .price-block + .price-block {
+    border-left: 1px solid rgba(112, 164, 174, 0.25);
+  }
+
+  .plan-card .plan-monthly-usd,
+  .plan-card .plan-yearly-usd,
+  .plan-card .price-block.has-local-price .plan-monthly-usd,
+  .plan-card .price-block.has-local-price .plan-yearly-usd {
+    color: #58d68d !important;
+  }
+
+  .pricing-plans-grid {
+    --bs-gutter-x: 0.9rem;
+    --bs-gutter-y: 0.9rem;
+  }
+
+  .plan-card .card-header {
+    padding: 1.25rem 0.9rem 0.3rem !important;
+  }
+
+  .plan-card .plan-description {
+    font-size: 0.92rem !important;
+    line-height: 1.35;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .plan-card .plan-prices-grid .price-block > span {
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+  }
+
+  .plan-card .plan-includes {
+    margin: 0.2rem 1rem 0.55rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid rgba(0, 255, 200, 0.18);
+    border-radius: 0.65rem;
+    background: rgba(2, 16, 20, 0.32);
+    text-align: left;
+  }
+  .plan-card .plan-includes[hidden] { display: none; }
+  .plan-card .plan-includes-title {
+    margin: 0 0 0.3rem;
+    color: #00ffc8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .plan-card .plan-features {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem 0.65rem;
+    margin: 0;
+    padding: 0;
+    color: #e8f4f5;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    list-style: none;
+  }
+  .plan-card .plan-features li::before {
+    content: '✓';
+    margin-right: 0.35rem;
+    color: #58d68d;
+    font-weight: 700;
+  }
+  @media (max-width: 575.98px) {
+    .plan-card .plan-includes { margin-right: 0.85rem; margin-left: 0.85rem; }
+  }
+
+  .plan-card { position: relative; }
+  .plan-card .plan-branches-badge-wrap {
+    position: absolute;
+    z-index: 2;
+    top: -0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 1rem);
+  }
+  .plan-card .plan-max-branches {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 100%;
+    padding: 0.4rem 0.7rem;
+    overflow: hidden;
+    border: 1px solid #38d68a;
+    border-radius: 999px;
+    color: #b7ffd5;
+    background: #07352b;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    animation: branchBadgePulse 3s ease-in-out infinite;
+  }
+  .plan-card .plan-max-branches i { color: #5be99f; }
+  @keyframes branchBadgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(56, 214, 138, 0); }
+    50% { transform: scale(1.045); box-shadow: 0 0 16px rgba(56, 214, 138, 0.28); }
+  }
+
+  .plan-card .card-footer {
+    padding: 0.45rem 0.9rem 0.85rem !important;
+  }
+
+  @media (max-width: 575.98px) {
+    .plan-card .plan-prices-grid { gap: 0.25rem; }
+    .plan-card .plan-prices-grid .price-block { padding: 0.1rem 0.2rem; }
+    .plan-card .plan-prices-grid .price-block > span { font-size: 0.82rem !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan-card .plan-max-branches { animation: none; }
+  }
+
+  .plan-card .plan-prices-grid .price-block > span {
+    margin-bottom: 0.25rem;
+    color: #52dff1 !important;
+    font-size: 1rem !important;
+    font-weight: 700;
+  }
+  .plan-card .price-block .plan-local-price:empty { display: none; }
+  .plan-card .price-block.has-local-price .plan-monthly-local,
+  .plan-card .price-block.has-local-price .plan-yearly-local {
+    margin: 0;
+    color: #fff !important;
+    font-size: clamp(1.65rem, 3vw, 2rem) !important;
+    font-weight: 700;
+    line-height: 1.15;
+    animation: planLocalPricePulse 3.4s ease-in-out infinite;
+  }
+  .plan-card .price-block.has-local-price .plan-monthly-usd,
+  .plan-card .price-block.has-local-price .plan-yearly-usd {
+    margin-top: 0.22rem;
+    color: #58d68d !important;
+    font-size: 0.88rem !important;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .plan-card .price-block:not(.has-local-price) .plan-monthly-usd,
+  .plan-card .price-block:not(.has-local-price) .plan-yearly-usd {
+    margin: 0;
+    color: #58d68d !important;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  @keyframes planLocalPricePulse {
+    0%, 100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
+    50% { text-shadow: 0 0 14px rgba(255, 255, 255, 0.22); transform: scale(1.025); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plan-card .price-block.has-local-price .plan-monthly-local,
+    .plan-card .price-block.has-local-price .plan-yearly-local { animation: none; }
+  }
 </style>
 
 <script>

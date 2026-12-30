@@ -21,7 +21,7 @@ const t = useTranslations(lang as any); // cast to any to avoid strict type erro
 >
     <Navbar />
     
-    <main class="pt-5 mt-5">
+    <main class="pt-4 mt-5">
         <!-- Hero Section -->
         <section class="py-5 text-center text-white bg-dark-teal position-relative overflow-hidden">
             <div class="container py-5 position-relative z-1">
@@ -34,40 +34,34 @@ const t = useTranslations(lang as any); // cast to any to avoid strict type erro
         </section>
 
         <!-- Features List -->
-        <section class="py-5 bg-body">
+        <section class="py-5 bg-sidebar">
             <div class="container">
                 <div class="row g-5 align-items-center">
                     <div class="col-lg-6">
                          <img src={import.meta.env.BASE_URL + "imagenes/partners/capacitacion-aliados.webp"} width="1024" height="1024" class="img-fluid rounded-4 shadow-lg mb-4" alt="Software advisor explains results to business owners" loading="lazy" decoding="async">
                     </div>
                     <div class="col-lg-6">
-                        <div class="d-flex mb-4">
-                            <div class="flex-shrink-0">
-                                <div class="bg-sidebar p-3 rounded-circle text-neon border border-secondary">
-                                    <i class="bi bi-mortarboard fs-4"></i>
-                                </div>
+                        <div class="card card-neon-animated border-0 p-4 mb-4 bg-sidebar text-light flex-row align-items-center">
+                            <div class="flex-shrink-0 me-4">
+                                <i class="bi bi-mortarboard fs-1 text-neon"></i>
                             </div>
                             <div class="flex-grow-1 ms-3">
                                 <h3 class="h4 ">{t('partners.list1.title')}</h3>
                                 <p class="">{t('partners.list1.desc')}</p>
                             </div>
                         </div>
-                        <div class="d-flex mb-4">
-                            <div class="flex-shrink-0">
-                                <div class="bg-sidebar p-3 rounded-circle text-neon border border-secondary">
-                                    <i class="bi bi-speedometer2 fs-4"></i>
-                                </div>
+                        <div class="card card-neon-animated border-0 p-4 mb-4 bg-sidebar text-light flex-row align-items-center">
+                            <div class="flex-shrink-0 me-4">
+                                <i class="bi bi-speedometer2 fs-1 text-neon"></i>
                             </div>
                             <div class="flex-grow-1 ms-3">
                                 <h3 class="h4 ">{t('partners.list2.title')}</h3>
                                 <p class="">{t('partners.list2.desc')}</p>
                             </div>
                         </div>
-                        <div class="d-flex mb-4">
-                            <div class="flex-shrink-0">
-                                <div class="bg-sidebar p-3 rounded-circle  border border-secondary">
-                                    <i class="bi bi-people fs-4"></i>
-                                </div>
+                        <div class="card card-neon-animated border-0 p-4 mb-4 bg-sidebar text-light flex-row align-items-center">
+                            <div class="flex-shrink-0 me-4">
+                                <i class="bi bi-people fs-1 text-neon"></i>
                             </div>
                             <div class="flex-grow-1 ms-3">
                                 <h3 class="h4 ">{t('partners.list3.title')}</h3>
@@ -82,22 +76,18 @@ const t = useTranslations(lang as any); // cast to any to avoid strict type erro
                          <img src={import.meta.env.BASE_URL + "imagenes/partners/seguimiento-comercial.webp"} width="1024" height="1024" class="img-fluid rounded-4 shadow-lg mb-4" alt="Advisors review sales results and follow-up together" loading="lazy" decoding="async">
                     </div>
                     <div class="col-lg-6 order-lg-1">
-                        <div class="d-flex mb-4">
-                            <div class="flex-shrink-0">
-                                <div class="bg-sidebar p-3 rounded-circle text-neon border border-secondary">
-                                    <i class="bi bi-wallet2 fs-4"></i>
-                                </div>
+                        <div class="card card-neon-animated border-0 p-4 mb-4 bg-sidebar text-light flex-row align-items-center">
+                            <div class="flex-shrink-0 me-4">
+                                <i class="bi bi-wallet2 fs-1 text-neon"></i>
                             </div>
                             <div class="flex-grow-1 ms-3">
                                 <h3 class="h4 ">{t('partners.list4.title')}</h3>
                                 <p class="">{t('partners.list4.desc')}</p>
                             </div>
                         </div>
-                         <div class="d-flex mb-4">
-                            <div class="flex-shrink-0">
-                                <div class="bg-sidebar p-3 rounded-circle  border border-secondary">
-                                    <i class="bi bi-briefcase fs-4"></i>
-                                </div>
+                        <div class="card card-neon-animated border-0 p-4 mb-4 bg-sidebar text-light flex-row align-items-center">
+                            <div class="flex-shrink-0 me-4">
+                                <i class="bi bi-briefcase fs-1 text-neon"></i>
                             </div>
                             <div class="flex-grow-1 ms-3">
                                 <h3 class="h4 ">{t('partners.list5.title')}</h3>

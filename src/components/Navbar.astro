@@ -42,6 +42,16 @@ const getLocalizedPath = (l: string) => {
         </li>
       </ul>
       <div class="d-flex align-items-center gap-3">
+        <div class="dropdown" data-country-selector>
+            <button class="btn btn-outline-primary dropdown-toggle btn-sm country-selector__toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label={lang === 'en' ? 'Choose pricing country' : 'Elegir país para los precios'}>
+              <span data-country-flag aria-hidden="true">🇧🇴</span>
+              <span data-country-name>Bolivia</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item" type="button" data-country-option="BO"><span aria-hidden="true">🇧🇴</span> Bolivia</button></li>
+              <li><button class="dropdown-item" type="button" data-country-option="US"><span aria-hidden="true">🇺🇸</span> {lang === 'en' ? 'United States' : 'Estados Unidos'}</button></li>
+            </ul>
+        </div>
         <div class="dropdown">
             <button class="btn btn-outline-primary dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               {languages[lang]}
@@ -74,4 +84,68 @@ const getLocalizedPath = (l: string) => {
     .nav-link:hover {
         border-color: var(--neon-cyan);
     }
+
+    .country-selector__toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        white-space: nowrap;
+    }
+
+    [data-country-option] span {
+        margin-right: 0.4rem;
+    }
 </style>
+
+<script>
+  const countryStorageKey = 'entityx-pricing-country';
+  const countryLabels: Record<string, { flag: string; es: string; en: string }> = {
+    BO: { flag: '🇧🇴', es: 'Bolivia', en: 'Bolivia' },
+    US: { flag: '🇺🇸', es: 'Estados Unidos', en: 'United States' },
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-country-selector]').forEach((selector) => {
+    const toggle = selector.querySelector<HTMLButtonElement>('.country-selector__toggle');
+    const flag = selector.querySelector<HTMLElement>('[data-country-flag]');
+    const name = selector.querySelector<HTMLElement>('[data-country-name]');
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+
+    const renderCountry = (country: string) => {
+      const selected = countryLabels[country] ? country : 'BO';
+      const item = countryLabels[selected];
+      if (flag) flag.textContent = item.flag;
+      if (name) name.textContent = item[lang];
+      toggle?.setAttribute('data-selected-country', selected);
+      selector.querySelectorAll<HTMLButtonElement>('[data-country-option]').forEach((option) => {
+        option.setAttribute('aria-pressed', String(option.dataset.countryOption === selected));
+      });
+      return selected;
+    };
+
+    let selectedCountry = 'BO';
+    try {
+      selectedCountry = localStorage.getItem(countryStorageKey) || 'BO';
+    } catch {
+      // Keep Bolivia as the session default when storage is unavailable.
+    }
+    selectedCountry = renderCountry(selectedCountry);
+
+    selector.addEventListener('click', (event) => {
+      const option = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-country-option]');
+      if (!option) return;
+      selectedCountry = renderCountry(option.dataset.countryOption || 'BO');
+      try {
+        localStorage.setItem(countryStorageKey, selectedCountry);
+      } catch {
+        // The current page still uses the selected country for this session.
+      }
+      window.dispatchEvent(new CustomEvent('entityx:pricing-country-change', { detail: { country: selectedCountry } }));
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== countryStorageKey || !event.newValue) return;
+      selectedCountry = renderCountry(event.newValue);
+      window.dispatchEvent(new CustomEvent('entityx:pricing-country-change', { detail: { country: selectedCountry } }));
+    });
+  });
+</script>

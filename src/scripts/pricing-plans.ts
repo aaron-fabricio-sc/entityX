@@ -26,24 +26,14 @@ function setText(element: Element | null, value: string) {
   if (element) element.textContent = value;
 }
 
-function detectRegion(): string | null {
-  const localeRegion = navigator.language.match(/[-_]([A-Za-z]{2})(?:$|[-_])/)?.[1];
-  if (localeRegion) return localeRegion.toUpperCase();
+const countryStorageKey = 'entityx-pricing-country';
 
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const zoneRegions: Record<string, string> = {
-    'America/La_Paz': 'BO',
-    'America/Lima': 'PE',
-    'America/Argentina/Buenos_Aires': 'AR',
-    'America/Sao_Paulo': 'BR',
-    'America/Santiago': 'CL',
-    'America/Bogota': 'CO',
-    'America/Mexico_City': 'MX',
-    'America/Asuncion': 'PY',
-    'America/Montevideo': 'UY',
-    'America/Guayaquil': 'EC',
-  };
-  return zoneRegions[zone] ?? null;
+function getSelectedCountry(): 'BO' | 'US' {
+  try {
+    return localStorage.getItem(countryStorageKey) === 'US' ? 'US' : 'BO';
+  } catch {
+    return 'BO';
+  }
 }
 
 function formatMoney(amount: number | string, currency: string, lang: string) {
@@ -187,9 +177,9 @@ function renderPlans(data: PublicPlan[]) {
 async function fetchPlans() {
   const grid = document.querySelector<HTMLElement>('[data-paid-plans]');
   if (!grid) return;
-  const region = detectRegion();
+  const region = getSelectedCountry();
   const params = new URLSearchParams();
-  if (region) params.set('region', region);
+  params.set('region', region);
 
   try {
     const response = await fetch(`${API_URL}/plans/public${params.size ? `?${params}` : ''}`);
@@ -206,3 +196,5 @@ if (document.readyState === 'loading') {
 } else {
   fetchPlans();
 }
+
+window.addEventListener('entityx:pricing-country-change', () => fetchPlans());
